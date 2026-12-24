@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ayok.owo.name</title>
+<meta name="description" content="永远相信美好的事情即将发生。ayok.owo.name 旗下站点：天梯榜、Hermes、日日新、太玄经、MyRead。">
+<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Penny_black.jpg/500px-Penny_black.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    --paper:#fdfefe; --grid-minor:rgba(58,110,180,.16); --grid-major:rgba(58,110,180,.34);
+    --ink:#1d4e89; --shadow:rgba(23,58,94,.28);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+    background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px;
+    background-position: center top;
+    color: var(--ink);
+    font-family: "Hiragino Mincho ProN","Songti SC","STSong","Noto Serif CJK SC",serif;
+    display:flex; flex-direction:column; align-items:center;
+    padding:30px 20px 34px; overflow-x:hidden; min-height:100vh;
+    transition: background-color .6s ease, color .6s ease;
+  }
+  body[data-theme="black"]  { --paper:#ffffff; --grid-minor:rgba(25,25,25,.14); --grid-major:rgba(25,25,25,.30); --ink:#232323; --shadow:rgba(0,0,0,.28); }
+  body[data-theme="brown"]  { --paper:#fffdfa; --grid-minor:rgba(122,82,48,.18); --grid-major:rgba(122,82,48,.36); --ink:#5a3d22; --shadow:rgba(90,61,34,.30); }
+  body[data-theme="beige"]  { --paper:#fffef9; --grid-minor:rgba(176,141,87,.22); --grid-major:rgba(176,141,87,.42); --ink:#7a5c33; --shadow:rgba(122,92,51,.28); }
+  body[data-theme="midnight"]  { --paper:#fdfdff; --grid-minor:rgba(22,41,79,.16); --grid-major:rgba(22,41,79,.34); --ink:#16294f; --shadow:rgba(22,41,79,.30); }
+  body[data-theme="pine"]  { --paper:#fcfffd; --grid-minor:rgba(36,72,60,.17); --grid-major:rgba(36,72,60,.35); --ink:#24483c; --shadow:rgba(36,72,60,.30); }
+
+  header { text-align:center; margin-top:auto; padding-top:26px; }
+  header .motto a { color:inherit; text-decoration:none; }
+  header .motto a:hover { opacity:.75; }
+  header .motto {
+    font-size:clamp(20px,3.6vw,32px); font-weight:500;
+    letter-spacing:.32em; text-indent:.32em; color:var(--ink);
+  }
+  .album {
+    position:relative; width:100%; max-width:1240px;
+    height:clamp(440px,56vh,580px); margin-top:6px; perspective:1100px;
+  }
+  .stamp {
+    --rot:0deg; --tiltX:0deg; --tiltY:0deg; --sc:1;
+    position:absolute; width:clamp(126px,14.5vw,166px);
+    transform:rotate(var(--rot)) scale(var(--sc));
+    transition:left .65s cubic-bezier(.22,.95,.28,1.18), top .65s cubic-bezier(.22,.95,.28,1.18),
+               transform .65s cubic-bezier(.22,.95,.28,1.18), opacity .45s ease, filter .45s ease;
+    text-decoration:none; cursor:pointer;
+    filter:drop-shadow(0 10px 14px var(--shadow));
+    -webkit-tap-highlight-color:transparent;
+    animation:floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty { 0%,100%{margin-top:0} 50%{margin-top:-6px} }
+  .album.focused .stamp { animation:none; }
+  .album.focused .stamp:not(.active) {
+    opacity:0; pointer-events:none;
+    transform:rotate(var(--rot)) scale(calc(var(--sc)*.82));
+    filter:blur(3px) drop-shadow(0 8px 10px var(--shadow));
+  }
+  .stamp.active {
+    left:50% !important; top:42% !important;
+    transform:translate(-50%,-50%) rotate(0deg) scale(1.9) rotateX(var(--tiltX)) rotateY(var(--tiltY));
+    z-index:10 !important; outline:none;
+    filter:drop-shadow(0 30px 34px var(--shadow));
+  }
+  .frame {
+    position:relative; padding:11px;
+    background-image:radial-gradient(circle, transparent 3.4px, #f4ecd9 3.9px);
+    background-size:12px 12px; background-position:-6px -6px;
+  }
+  .frame::before {
+    content:""; position:absolute; top:-11px; left:50%; width:72px; height:21px; z-index:5;
+    transform:translateX(-50%) rotate(-4deg);
+    background:rgba(232,179,75,.42);
+    border-left:1px dashed rgba(160,110,30,.35);
+    border-right:1px dashed rgba(160,110,30,.35);
+  }
+  .art { aspect-ratio:4/5; background:#efe6d0; overflow:hidden; }
+  .art img { width:100%; height:100%; object-fit:contain; display:block; }
+  .label {
+    margin-top:10px; text-align:center;
+    font-family:"Ma Shan Zheng","Zhi Mang Xing","KaiTi","STKaiti",cursive;
+    font-size:clamp(20px,2.4vw,27px); line-height:1.15; color:var(--ink);
+    transform:rotate(-1.5deg);
+    text-shadow:0 1px 0 rgba(255,255,255,.25);
+  }
+  .intro {
+    margin-top:4px; min-height:118px; max-width:640px; text-align:center;
+    opacity:0; visibility:hidden; transform:translateY(8px);
+    transition:opacity .45s ease, transform .45s ease, visibility .45s;
+  }
+  .intro.visible { opacity:1; visibility:visible; transform:translateY(0); }
+  .intro h2 { font-size:21px; font-weight:600; letter-spacing:.14em; color:var(--ink); }
+  .intro .rule { width:54px; height:1px; background:var(--grid-major); margin:12px auto 0; }
+  .intro .url { margin-top:8px; font-size:13px; letter-spacing:.22em; color:#b3541e; }
+  .intro p { margin-top:12px; font-size:15px; line-height:1.9; color:var(--ink); opacity:.85; }
+  .intro .stamp-intro { margin-top:16px; padding-top:12px; border-top:1px dashed var(--grid-major); }
+  .intro .stamp-name { font-size:14px; letter-spacing:.18em; color:var(--ink); }
+  .intro .stamp-desc { margin-top:6px; font-size:13.5px; line-height:1.85; color:var(--ink); opacity:.75; }
+  .credit {
+    position:fixed; right:12px; bottom:10px; font-size:10px; letter-spacing:.12em;
+    color:var(--ink); opacity:.5; text-decoration:none;
+  }
+  @media (max-width:760px) {
+    body { padding-top:34px; }
+    .album { height:500px; }
+    .stamp { width:106px; }
+    .stamp.active { transform:translate(-50%,-50%) rotate(0deg) scale(1.95); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stamp { animation:none; transition:none; }
+  }
+</style>
+</head>
+<body>
+<main class="album" id="album"></main>
+<section class="intro" id="intro" aria-live="polite">
+  <h2 id="intro-title"></h2>
+  <div class="rule"></div>
+  <div class="url" id="intro-url"></div>
+  <p id="intro-desc"></p>
+  <div class="stamp-intro">
+    <div class="stamp-name" id="stamp-name"></div>
+    <p class="stamp-desc" id="stamp-desc"></p>
+  </div>
+</section>
+<header><h1 class="motto"><a href="https://ayok.owo.name/stamp">永远相信美好的事情即将发生</a></h1></header>
+<a class="credit" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">邮票图源 · Wikimedia Commons</a>
+<script>
+var STAMPS = [{"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Basel_Dove_unused.jpg/500px-Basel_Dove_unused.jpg", "local": "stamps/001.jpg", "n": "Basel Dove"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/British_Guiana_1856_1c_magenta_stamp.jpg/500px-British_Guiana_1856_1c_magenta_stamp.jpg", "local": "stamps/002.jpg", "n": "British Guiana 1c magenta"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Ceres_20c_noir_01.jpg/500px-Ceres_20c_noir_01.jpg", "local": "stamps/003.jpg", "n": "Ceres series (France)"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/US_stamp_1893_3c_Landing_of_Columbus.jpg/500px-US_stamp_1893_3c_Landing_of_Columbus.jpg", "local": "stamps/004.jpg", "n": "Columbian Issue"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Germania5pf1900.jpg/500px-Germania5pf1900.jpg", "local": "stamps/005.jpg", "n": "Germania (stamp)"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/US_Airmail_inverted_Jenny_24c_1918_issue.jpg/500px-US_Airmail_inverted_Jenny_24c_1918_issue.jpg", "local": "stamps/006.jpg", "n": "Inverted Jenny"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Stamp-GB_Machin_4d_red.jpg/500px-Stamp-GB_Machin_4d_red.jpg", "local": "stamps/007.jpg", "n": "Machin series"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Mauritius_stamp.jpg/500px-Mauritius_stamp.jpg", "local": "stamps/008.jpg", "n": "Mauritius \"Post Office\" stamps"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Penny_black.jpg/500px-Penny_black.jpg", "local": "stamps/009.jpg", "n": "Penny Black"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Stamp_UK_1881_1p_16dots.jpg/500px-Stamp_UK_1881_1p_16dots.jpg", "local": "stamps/010.jpg", "n": "Penny Lilac"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/PennyRed_BB.jpg/500px-PennyRed_BB.jpg", "local": "stamps/011.jpg", "n": "Penny Red"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Smallone.jpg/500px-Smallone.jpg", "local": "stamps/012.jpg", "n": "Red Revenue"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Red_Scinde_Dawk_stamp.jpg/500px-Red_Scinde_Dawk_stamp.jpg", "local": "stamps/013.jpg", "n": "Scinde Dawk"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Flag_cancel_1898.jpg/500px-Flag_cancel_1898.jpg", "local": "stamps/014.jpg", "n": "Trans-Mississippi Issue"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Gul_tre_skilling_banco.jpg/500px-Gul_tre_skilling_banco.jpg", "local": "stamps/015.jpg", "n": "Treskilling Yellow"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Z%C3%BCrich_4_und_Z%C3%BCrich_6.jpg/500px-Z%C3%BCrich_4_und_Z%C3%BCrich_6.jpg", "local": "stamps/016.jpg", "n": "Zurich 4 and 6"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Two_Cent_Hawaiian_Missionary.jpg/500px-Two_Cent_Hawaiian_Missionary.jpg", "local": "stamps/017.jpg", "n": "Hawaiian Missionaries (stamps)"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Malta1860.jpg/500px-Malta1860.jpg", "local": "stamps/018.jpg", "n": "Halfpenny Yellow"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Stamp_Afghanistan_1892_1ab.jpg/500px-Stamp_Afghanistan_1892_1ab.jpg", "local": "stamps/019.jpg", "n": "Afghanistan 1892"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/1926_Brun_jaune_Alg%C3%A9rie_Yv39.jpg/500px-1926_Brun_jaune_Alg%C3%A9rie_Yv39.jpg", "local": "stamps/020.jpg", "n": "Algeria 1926"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Stamp_Switzerland_1850_10r.jpg/500px-Stamp_Switzerland_1850_10r.jpg", "local": "stamps/021.jpg", "n": "Switzerland 1850"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Timbre_Angola_portugais_Ceres_1910s-1930s.jpg/500px-Timbre_Angola_portugais_Ceres_1910s-1930s.jpg", "local": "stamps/022.jpg", "n": "Angola 1910"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Argentina_first_stamp.jpg/500px-Argentina_first_stamp.jpg", "local": "stamps/023.jpg", "n": "Argentina"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Democratic_Republic_of_Georgia_stamp_01.jpg/500px-Democratic_Republic_of_Georgia_stamp_01.jpg", "local": "stamps/024.jpg", "n": "Georgia 1919"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Australia_stamp_1913_2pd_kangaroo.jpg/500px-Australia_stamp_1913_2pd_kangaroo.jpg", "local": "stamps/025.jpg", "n": "Australia 1913"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Stamp_Austria_1850_3kr.jpg/500px-Stamp_Austria_1850_3kr.jpg", "local": "stamps/026.jpg", "n": "Austria 1850"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Stamp_of_AzSSR1921.jpg/500px-Stamp_of_AzSSR1921.jpg", "local": "stamps/027.jpg", "n": "Azerbaijan 1921"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Queen_Isabella_II_%282_reales_stamp_with_colour_error%29_-_The_Tapling_Collection_%281851%29_-_BL.jpg/500px-Queen_Isabella_II_%282_reales_stamp_with_colour_error%29_-_The_Tapling_Collection_%281851%29_-_BL.jpg", "local": "stamps/028.jpg", "n": "Spain 1851"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Stamp_Barbados_1875_1p_grayblue.jpg/500px-Stamp_Barbados_1875_1p_grayblue.jpg", "local": "stamps/029.jpg", "n": "Barbados 1875"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Stemp_Efrasinia_Polackaja.jpg/500px-Stemp_Efrasinia_Polackaja.jpg", "local": "stamps/030.jpg", "n": "Belarus"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Timbre_Belgique_Leopold2_1905.jpg/500px-Timbre_Belgique_Leopold2_1905.jpg", "local": "stamps/031.jpg", "n": "Belgium 1905"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Stamp_Bermuda_1864_1p.jpg/500px-Stamp_Bermuda_1864_1p.jpg", "local": "stamps/032.jpg", "n": "Bermuda 1864"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Franklin3_1851-1c.jpg/500px-Franklin3_1851-1c.jpg", "local": "stamps/033.jpg", "n": "the United States 1851"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Bolivia_Consular_Inv_1951.jpg/500px-Bolivia_Consular_Inv_1951.jpg", "local": "stamps/034.jpg", "n": "Bolivia 1951"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Stamp_Bosnia_1912_3h.jpg/500px-Stamp_Bosnia_1912_3h.jpg", "local": "stamps/035.jpg", "n": "Bosnia and Herzegovina 1912"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/1866_10R_Brazil_Pedro_II_Yv23_Mi23.jpg/500px-1866_10R_Brazil_Pedro_II_Yv23_Mi23.jpg", "local": "stamps/036.jpg", "n": "Brazil 1866"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Stamp_Brunei_1907_10c.jpg/500px-Stamp_Brunei_1907_10c.jpg", "local": "stamps/037.jpg", "n": "Brunei 1907"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Emissie_1852.jpg/500px-Emissie_1852.jpg", "local": "stamps/038.jpg", "n": "the Netherlands 1852"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Burma_independence_day_of_1cent_stamp_in_1943.JPG/500px-Burma_independence_day_of_1cent_stamp_in_1943.JPG", "local": "stamps/039.jpg", "n": "Burma 1943"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/D-Kamerun_1897_4.jpg/500px-D-Kamerun_1897_4.jpg", "local": "stamps/040.jpg", "n": "Cameroon 1897"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Timbre_penny_post_Canada_1898.jpg/500px-Timbre_penny_post_Canada_1898.jpg", "local": "stamps/041.jpg", "n": "Canada 1898"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Stamp_China_1885_1c.jpg/500px-Stamp_China_1885_1c.jpg", "local": "stamps/042.jpg", "n": "China 1885"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Selo_de_25_Reis_de_D._Maria_II%2C_1853.png/500px-Selo_de_25_Reis_de_D._Maria_II%2C_1853.png", "local": "stamps/043.jpg", "n": "Portugal 1853"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Stamp_Switzerland_1854_10r.jpg/500px-Stamp_Switzerland_1854_10r.jpg", "local": "stamps/044.jpg", "n": "Switzerland 1854"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/StampYugoslavia1918Michel51.jpg/500px-StampYugoslavia1918Michel51.jpg", "local": "stamps/045.jpg", "n": "Croatia 1918"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/1896-Cuba-Newspaper-Stamp.jpg/500px-1896-Cuba-Newspaper-Stamp.jpg", "local": "stamps/046.jpg", "n": "Cuba 1896"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Cyprus_1881_half_piastre_Emerald_Green_stamp_SG11_SC11.JPG/500px-Cyprus_1881_half_piastre_Emerald_Green_stamp_SG11_SC11.JPG", "local": "stamps/047.jpg", "n": "Cyprus 1881"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Stamp_Denmark_1854_4s.jpg/500px-Stamp_Denmark_1854_4s.jpg", "local": "stamps/048.jpg", "n": "Denmark 1854"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Juan_Montalvo_1899_Ecuador_stamp.jpg/500px-Juan_Montalvo_1899_Ecuador_stamp.jpg", "local": "stamps/049.jpg", "n": "Ecuador 1899"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/1866_Egyptian_Damgha_stamp.jpg/500px-1866_Egyptian_Damgha_stamp.jpg", "local": "stamps/050.jpg", "n": "Egypt 1866"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Corrientes_1856.jpg/500px-Corrientes_1856.jpg", "local": "stamps/051.jpg", "n": "Argentina 1856"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/1909_stamp_of_Ethiopia_depicting_Throne_of_Solomon.jpg/500px-1909_stamp_of_Ethiopia_depicting_Throne_of_Solomon.jpg", "local": "stamps/052.jpg", "n": "Ethiopia 1909"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/1891ca_1d_rosy_mauve_Fiji_used_Yv42.jpg/500px-1891ca_1d_rosy_mauve_Fiji_used_Yv42.jpg", "local": "stamps/053.jpg", "n": "Fiji 1891"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Stamp_of_Finland_-_1917_-_Colnect_45705_-_Definitive_series_I-Lion_type_m-17.jpeg/500px-Stamp_of_Finland_-_1917_-_Colnect_45705_-_Definitive_series_I-Lion_type_m-17.jpeg", "local": "stamps/054.jpg", "n": "Finland 1917"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/003-ceres-40c.jpg/500px-003-ceres-40c.jpg", "local": "stamps/055.jpg", "n": "France"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/1893_French_stamp_for_use_in_Tahiti.jpg/500px-1893_French_stamp_for_use_in_Tahiti.jpg", "local": "stamps/056.jpg", "n": "French Polynesia 1893"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Stamp_Georgia_1919_10k.jpg/500px-Stamp_Georgia_1919_10k.jpg", "local": "stamps/057.jpg", "n": "Georgia 1919"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Stamp_Gold_Coast_1884_1p.jpg/500px-Stamp_Gold_Coast_1884_1p.jpg", "local": "stamps/058.jpg", "n": "Ghana 1884"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Stamp_Gibraltar_1889_10c.jpg/500px-Stamp_Gibraltar_1889_10c.jpg", "local": "stamps/059.jpg", "n": "Gibraltar 1889"}, {"f": "https://upload.wikimedia.org/wikipedia/en/thumb/2/24/Souda-stamp-1913.png/500px-Souda-stamp-1913.png", "local": "stamps/060.jpg", "n": "Greece 1913"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/GRL_1916_MiNr009_pm_B002.jpg/500px-GRL_1916_MiNr009_pm_B002.jpg", "local": "stamps/061.jpg", "n": "Greenland 1916"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/1899USstamp50centGuam.jpg/500px-1899USstamp50centGuam.jpg", "local": "stamps/062.jpg", "n": "Guam 1899"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Guatemala_1871_Sc1.jpg/500px-Guatemala_1871_Sc1.jpg", "local": "stamps/063.jpg", "n": "Guatemala 1871"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/UK-Hong-Kong-Stamp-1891-Overprint_50-Year-Jubilee.jpg/500px-UK-Hong-Kong-Stamp-1891-Overprint_50-Year-Jubilee.jpg", "local": "stamps/064.jpg", "n": "Hong Kong 1891"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/NewspaperStampHungary1868Michel_I.JPG/500px-NewspaperStampHungary1868Michel_I.JPG", "local": "stamps/065.jpg", "n": "Hungary 1868"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Stamp_Iceland_1882_20a.jpg/500px-Stamp_Iceland_1882_20a.jpg", "local": "stamps/066.jpg", "n": "Iceland 1882"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Stamp_India_1902_1r.jpg/500px-Stamp_India_1902_1r.jpg", "local": "stamps/067.jpg", "n": "India 1902"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Stamp_Java_Japan_occupation_1943_3.5sen.JPG/500px-Stamp_Java_Japan_occupation_1943_3.5sen.JPG", "local": "stamps/068.jpg", "n": "Indonesia 1943"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Stamp_Mesopotamia_1918_2r.jpg/500px-Stamp_Mesopotamia_1918_2r.jpg", "local": "stamps/069.jpg", "n": "Iraq 1918"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Stamp_Parma_1852_5c.jpg/500px-Stamp_Parma_1852_5c.jpg", "local": "stamps/070.jpg", "n": "Italy 1852"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/1860ca_1d_Jamaica_A3x_Yv1.jpg/500px-1860ca_1d_Jamaica_A3x_Yv1.jpg", "local": "stamps/071.jpg", "n": "Jamaica 1860"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/1872japan10sen.jpg/500px-1872japan10sen.jpg", "local": "stamps/072.jpg", "n": "Japan 1872"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Stamp_Kazakhstan_1992_50k.jpg/500px-Stamp_Kazakhstan_1992_50k.jpg", "local": "stamps/073.jpg", "n": "Kazakhstan"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Stamp-kenya1963-state-symbols.jpeg/500px-Stamp-kenya1963-state-symbols.jpeg", "local": "stamps/074.jpg", "n": "Kenya"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Sisavang_Vong_-_1951.jpg/500px-Sisavang_Vong_-_1951.jpg", "local": "stamps/075.jpg", "n": "Laos 1951"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/1856_Imprimatur-_2_annas_Bottle_Green.JPG/500px-1856_Imprimatur-_2_annas_Bottle_Green.JPG", "local": "stamps/076.jpg", "n": "India 1856"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Stamp_Italian_Libya_1921_1c.jpg/500px-Stamp_Italian_Libya_1921_1c.jpg", "local": "stamps/077.jpg", "n": "Libya 1921"}, {"f": "https://upload.wikimedia.org/wikipedia/en/thumb/8/81/1921_stamp_Liechtenstein_Gutenberg_Castle.jpg/500px-1921_stamp_Liechtenstein_Gutenberg_Castle.jpg", "local": "stamps/078.jpg", "n": "Liechtenstein 1921"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Stamp_Memel_1920_10pf.jpg/500px-Stamp_Memel_1920_10pf.jpg", "local": "stamps/079.jpg", "n": "Lithuania 1920"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/1883_Luxembourg_telegraph_stamp_25c.jpg/500px-1883_Luxembourg_telegraph_stamp_25c.jpg", "local": "stamps/080.jpg", "n": "Luxembourg 1883"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Stamp_BCM_Madagascar_1886_1.5d.jpg/500px-Stamp_BCM_Madagascar_1886_1.5d.jpg", "local": "stamps/081.jpg", "n": "Madagascar 1886"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Stamp_Malaya_Pahang_1892_2c.jpg/500px-Stamp_Malaya_Pahang_1892_2c.jpg", "local": "stamps/082.jpg", "n": "Malaysia 1892"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Stamp_Malta_1863_0.5p_wing.jpg/500px-Stamp_Malta_1863_0.5p_wing.jpg", "local": "stamps/083.jpg", "n": "Malta 1863"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Stamp_Mauritius_1859_1sh.jpg/500px-Stamp_Mauritius_1859_1sh.jpg", "local": "stamps/084.jpg", "n": "Mauritius 1859"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Stamp_Mexico_1864_1r_eagle.jpg/500px-Stamp_Mexico_1864_1r_eagle.jpg", "local": "stamps/085.jpg", "n": "Mexico 1864"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/StampMoldova1991Michel1.jpg/500px-StampMoldova1991Michel1.jpg", "local": "stamps/086.jpg", "n": "Moldova"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Stamp_Monaco_1891_2c.jpg/500px-Stamp_Monaco_1891_2c.jpg", "local": "stamps/087.jpg", "n": "Monaco 1891"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Stamp_Mongolia_1924_20m.jpg/500px-Stamp_Mongolia_1924_20m.jpg", "local": "stamps/088.jpg", "n": "Mongolia 1924"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Stamp_Montenegro_1874_7n.jpg/500px-Stamp_Montenegro_1874_7n.jpg", "local": "stamps/089.jpg", "n": "Montenegro 1874"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Stamp_Mexico_1856_2r.jpg/500px-Stamp_Mexico_1856_2r.jpg", "local": "stamps/090.jpg", "n": "Mexico 1856"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Stamp_Mozambique_1877_25r.jpg/500px-Stamp_Mozambique_1877_25r.jpg", "local": "stamps/091.jpg", "n": "Mozambique 1877"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Russia_first_stamp_1857_10k.jpg/500px-Russia_first_stamp_1857_10k.jpg", "local": "stamps/092.jpg", "n": "Russia 1857"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/1901_Universal_Postage_1_penny_red.JPG/500px-1901_Universal_Postage_1_penny_red.JPG", "local": "stamps/093.jpg", "n": "New Zealand 1901"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Trondhjem-1872-stamp.jpg/500px-Trondhjem-1872-stamp.jpg", "local": "stamps/094.jpg", "n": "Norway 1872"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/PAK_-_1963_Taxila_stupa_-_Archaeological_Series.jpg/500px-PAK_-_1963_Taxila_stupa_-_Archaeological_Series.jpg", "local": "stamps/095.jpg", "n": "Pakistan"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/1930_Panama_20c_airmail_specimen_stamp.jpg/500px-1930_Panama_20c_airmail_specimen_stamp.jpg", "local": "stamps/096.jpg", "n": "Panama 1930"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Stamp_German_New_Guinea_1897_5pf.jpg/500px-Stamp_German_New_Guinea_1897_5pf.jpg", "local": "stamps/097.jpg", "n": "Papua New Guinea 1897"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Red_lion_1870_Paraguay_stamp.jpg/500px-Red_lion_1870_Paraguay_stamp.jpg", "local": "stamps/098.jpg", "n": "Paraguay 1870"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/SM-Peru-1871.jpg/500px-SM-Peru-1871.jpg", "local": "stamps/099.jpg", "n": "Peru 1871"}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Krakow_1919_10hal_postage_due.jpg/500px-Krakow_1919_10hal_postage_due.jpg", "local": "stamps/100.jpg", "n": "Poland 1919"}];
+var SITES = [
+  { name:"天梯榜",  url:"https://alml.ayok.owo.name/", title:"AI 大模型天梯榜 2026", domain:"alml.ayok.owo.name",
+    desc:"113 款大模型综合排名与选型参考，按能力、价格与场景横向对比，帮你挑到合适的那一款。" },
+  { name:"Hermes",  url:"https://hermes.ayok.owo.name/", title:"Hermes Agent", domain:"hermes.ayok.owo.name",
+    desc:"自托管的 AI 智能体网关，住在首尔的服务器上，连接消息平台昼夜值守。入内需登录。" },
+  { name:"日日新",  url:"https://sen.ayok.owo.name/", title:"日日新 · 每日认知拓展", domain:"sen.ayok.owo.name",
+    desc:"每天一篇，基于最近发展区选一个尚未掌握但经引导可理解的主题，带真实来源、案例与反问。" },
+  { name:"太玄经",  url:"https://tx.ayok.owo.name/", title:"太玄经 · 象数占筮与五家全注", domain:"tx.ayok.owo.name",
+    desc:"扬雄《太玄经》八十一首、七百二十九赞全文，五家注释对照，可蓍草、铜钱起占。" },
+  { name:"MyRead",  url:"https://weread.ayok.owo.name/", title:"MyRead · 微信读书书架与阅读档案", domain:"weread.ayok.owo.name",
+    desc:"同步微信读书书架、阅读进度与划线笔记，公开书架、书脊陈列、阅读统计与年度报告。" }
+];
+var STAMP_INTROS = [{"zh": "巴塞尔鸽", "meta": "瑞士巴塞尔 · 1845", "intro": "瑞士巴塞尔州发行的首枚邮票，以白鸽图案著称，是世界最早的彩色邮票之一，也是早期地方邮票中的名品。"}, {"zh": "英属圭亚那1分洋红", "meta": "英属圭亚那 · 1856", "intro": "因面值短缺临时印制，存世仅一枚，被誉为世界最珍稀邮票，2014年拍卖创下天价纪录。"}, {"zh": "谷物女神系列", "meta": "法国 · 1849", "intro": "法国首套邮票，以谷物女神刻瑞斯头像为主图，开创法国邮票传统，是古典邮票收藏的重要起点。"}, {"zh": "哥伦布纪念邮票", "meta": "美国 · 1893", "intro": "为纪念哥伦布发现新大陆四百周年发行，全套以哥伦布生平为题材，是美国早期纪念邮票的代表作。"}, {"zh": "日耳曼尼亚", "meta": "德国 · 1900", "intro": "德意志帝国长期使用的普通邮票系列，以象征德国的日耳曼尼亚女神为主图，版式繁多，是德国邮政史的重要组成。"}, {"zh": "倒置的珍妮", "meta": "美国 · 1918", "intro": "因印刷时飞机图案倒置而闻名，是美国最著名的错版邮票，存世稀少，成为集邮界的传奇。"}, {"zh": "梅钦系列", "meta": "英国 · 1967", "intro": "以雕塑家梅钦设计的伊丽莎白二世侧面像为主图，是英国使用时间最长、版式最复杂的普通邮票系列。"}, {"zh": "毛里求斯“邮局”邮票", "meta": "毛里求斯 · 1847", "intro": "因票面误印“POST OFFICE”字样而闻名，是世界最早的殖民地邮票之一，存世极少，属顶级珍邮。"}, {"zh": "黑便士", "meta": "英国 · 1840", "intro": "世界首枚 adhesive 邮票，采用罗兰·希尔设计，开创现代邮政邮票制度，是集邮史的里程碑。"}, {"zh": "紫便士", "meta": "英国 · 1881", "intro": "英国维多利亚时期发行量巨大的普通邮票，以紫色印刷、面值一便士，见证英国邮政的普及化进程。"}, {"zh": "红便士", "meta": "英国 · 1841", "intro": "黑便士的改进版，因黑色销戳不清而改用红色印刷，是英国早期普通邮票中使用最广的品种之一。"}, {"zh": "红印花", "meta": "中国清代 · 1897", "intro": "清代在海关印花税票上加盖改作邮票使用，是中国早期邮票中的名品，红印花加盖小字当一元尤为珍稀。"}, {"zh": "信德驿道邮票", "meta": "英属印度信德 · 1852", "intro": "信德地区发行的早期邮票，以压印图案著称，被认为是亚洲最早的邮票之一，存世稀少。"}, {"zh": "跨密西西比博览会邮票", "meta": "美国 · 1898", "intro": "为纪念跨密西西比国际博览会发行，全套以美国西部开发为主题，是美国纪念邮票中的经典系列。"}, {"zh": "三先令黄票", "meta": "瑞典 · 1855", "intro": "因误用黄色油墨印成三先令面值而闻名，存世仅一枚，是世界最珍稀的错色邮票之一。"}, {"zh": "苏黎世4和6", "meta": "瑞士苏黎世 · 1843", "intro": "瑞士苏黎世州发行的早期邮票，面值4和6，以数字图案为主，是瑞士古典邮票的代表。"}, {"zh": "夏威夷传教士邮票", "meta": "夏威夷 · 1851", "intro": "夏威夷王国最早发行的邮票，因多由传教士使用而得名，存世稀少，是太平洋地区珍邮的代表。"}, {"zh": "半便士黄票", "meta": "马耳他 · 1860", "intro": "马耳他发行的首枚邮票，以黄色印刷、面值半便士，是英国殖民地邮票中的早期名品。"}, {"zh": "阿富汗1892年邮票", "meta": "阿富汗 · 1892", "intro": "阿富汗早期邮票，以阿拉伯文书法和简单图案为特色，反映该国邮政的起步阶段，属古典邮票范畴。"}, {"zh": "阿尔及利亚1926年邮票", "meta": "阿尔及利亚 · 1926", "intro": "法属阿尔及利亚时期发行的邮票，题材多展现当地风土与殖民邮政特色，是北非邮票收藏的常见品种。"}, {"zh": "瑞士双鹰票", "meta": "瑞士 · 1850", "intro": "瑞士联邦首套邮票之一，以双头鹰徽记为主图，是早期联邦邮票的代表，见证瑞士邮政统一。"}, {"zh": "安哥拉邮票", "meta": "安哥拉 · 1910", "intro": "葡萄牙殖民时期安哥拉发行的邮票，以王室或殖民徽记为主图，反映非洲殖民地邮政体系的历史面貌。"}, {"zh": "阿根廷邮票", "meta": "阿根廷", "intro": "阿根廷早期或经典邮票，体现南美邮政发展历程，是研究阿根廷集邮史的重要实物。"}, {"zh": "格鲁吉亚邮票", "meta": "格鲁吉亚 · 1919", "intro": "格鲁吉亚短暂独立时期发行的邮票，带有民族象征图案，是外高加索邮政史的珍贵见证。"}, {"zh": "澳大利亚袋鼠票", "meta": "澳大利亚 · 1913", "intro": "澳大利亚联邦首套邮票，以袋鼠和地图为主图，是英联邦邮票中的经典，深受集邮者喜爱。"}, {"zh": "奥地利邮票", "meta": "奥地利 · 1850", "intro": "奥地利帝国早期邮票，采用双头鹰徽记，是欧洲古典邮票的重要成员，具有很高的邮政史价值。"}, {"zh": "阿塞拜疆邮票", "meta": "阿塞拜疆 · 1921", "intro": "阿塞拜疆苏维埃早期邮票，图案带有革命与民族元素，是外高加索地区邮政变迁的见证。"}, {"zh": "西班牙邮票", "meta": "西班牙 · 1851", "intro": "西班牙伊莎贝拉二世时期邮票，以女王头像为主图，是西班牙古典邮票的代表作之一。"}, {"zh": "巴巴多斯邮票", "meta": "巴巴多斯 · 1875", "intro": "英属巴巴多斯发行的维多利亚女王头像邮票，是加勒比殖民地邮政的典型代表。"}, {"zh": "白俄罗斯邮票", "meta": "白俄罗斯", "intro": "白俄罗斯发行的邮票，常以民族纹饰或历史题材为主图，体现该国邮政与文化的特色。"}, {"zh": "比利时邮票", "meta": "比利时 · 1905", "intro": "比利时利奥波德二世时期邮票，以国王头像为主图，是欧洲古典邮票中的常见品种。"}, {"zh": "百慕大邮票", "meta": "百慕大 · 1864", "intro": "英属百慕大发行的维多利亚女王头像邮票，是北大西洋殖民地邮政的珍贵实物。"}, {"zh": "美国邮票", "meta": "美国 · 1851", "intro": "美国早期邮票，以华盛顿等人物头像为主图，是美国古典邮票的重要成员。"}, {"zh": "玻利维亚邮票", "meta": "玻利维亚 · 1951", "intro": "玻利维亚发行的纪念或普通邮票，常以国家象征或历史人物为主图，反映南美邮政风貌。"}, {"zh": "波斯尼亚和黑塞哥维那邮票", "meta": "波斯尼亚和黑塞哥维那 · 1912", "intro": "奥匈帝国统治时期波斯尼亚和黑塞哥维那发行的邮票，带有帝国徽记，是巴尔干邮政史的见证。"}, {"zh": "巴西邮票", "meta": "巴西 · 1866", "intro": "巴西帝国时期邮票，以皇帝佩德罗二世头像为主图，是南美古典邮票的代表。"}, {"zh": "文莱邮票", "meta": "文莱 · 1907", "intro": "英属文莱早期邮票，以苏丹或英国君主头像为主图，是东南亚殖民地邮政的珍贵实物。"}, {"zh": "荷兰邮票", "meta": "荷兰 · 1852", "intro": "荷兰早期邮票，以国王威廉三世头像为主图，是欧洲古典邮票的重要成员。"}, {"zh": "缅甸邮票", "meta": "缅甸 · 1943", "intro": "二战时期缅甸发行的邮票，带有日本占领时期的邮政特征，是战时邮政史的珍贵见证。"}, {"zh": "喀麦隆邮票", "meta": "喀麦隆 · 1897", "intro": "德属喀麦隆时期邮票，以帝国徽记为主图，是非洲殖民地邮政的珍贵实物。"}, {"zh": "加拿大帝国便士邮政邮票（圣诞地图邮票）", "meta": "加拿大 · 1898年", "intro": "为纪念帝国便士邮政开通而发行，票面印有世界地图并以红色标示英属领地，被公认为世界第一枚圣诞题材邮票。"}, {"zh": "小龙邮票", "meta": "中国（清代） · 1885年", "intro": "清代海关邮政继大龙票后发行的第二套邮票，主图为五爪云龙，是研究中国早期邮政史的重要实物。"}, {"zh": "玛丽亚二世女王邮票", "meta": "葡萄牙 · 1853年", "intro": "葡萄牙首套邮票，主图为玛丽亚二世女王侧面像，使葡萄牙成为世界上最早发行邮票的国家之一。"}, {"zh": "坐姿海尔维蒂亚邮票（施特鲁贝尔）", "meta": "瑞士 · 1854年", "intro": "瑞士早期联邦邮票，主图为端坐的海尔维蒂亚女神，昵称「施特鲁贝尔」，是瑞士古典邮票中的名品。"}, {"zh": "克罗地亚1918年邮票", "meta": "克罗地亚（斯洛文尼亚-克罗地亚-塞尔维亚国） · 1918年", "intro": "奥匈帝国解体之际发行的地方政权邮票，见证一战末巴尔干政治版图的剧烈变动，属该时期邮政史实物。"}, {"zh": "古巴西班牙殖民时期邮票", "meta": "古巴 · 1896年", "intro": "西班牙殖民统治末期发行的古巴邮票，主图为寓意女性形象，是加勒比地区殖民邮政史的代表性票品。"}, {"zh": "塞浦路斯早期邮票", "meta": "塞浦路斯（英属） · 1881年", "intro": "英国统治初期发行的塞浦路斯邮票，以维多利亚女王像为主图，是地中海英属殖民地邮政史的早期见证。"}, {"zh": "丹麦点线边王冠邮票", "meta": "丹麦 · 1854年", "intro": "丹麦早期古典邮票，主图为王冠、权杖与宝剑并饰以点线纹边框，是斯堪的纳维亚半岛古典票的代表。"}, {"zh": "厄瓜多尔1899年邮票", "meta": "厄瓜多尔 · 1899年", "intro": "十九世纪末厄瓜多尔发行的邮票，反映该国早期共和国邮政体系的发展，是南美古典邮票的组成部分。"}, {"zh": "金字塔与狮身人面像邮票", "meta": "埃及 · 1866年", "intro": "埃及首套邮票，票面以金字塔和狮身人面像为装饰元素，设计具有鲜明东方风格，是非洲邮政史的起点之一。"}, {"zh": "科连特斯首套邮票", "meta": "阿根廷（科连特斯省） · 1856年", "intro": "阿根廷科连特斯省发行的早期地方邮票，模仿法国邮票设计，是阿根廷统一国家邮政建立前的重要邮政史实物。"}, {"zh": "埃塞俄比亚早期邮票", "meta": "埃塞俄比亚 · 1909年", "intro": "埃塞俄比亚早期发行的邮票，该国是非洲最早建立近代邮政体系的国家之一，此票见证其独立邮政的历史。"}, {"zh": "斐济1891年邮票", "meta": "斐济（英属） · 1891年", "intro": "英属斐济十九世纪末发行的邮票，属于太平洋岛国早期殖民邮政系统，因地方加盖与改值票而闻名于集邮界。"}, {"zh": "芬兰1917年邮票", "meta": "芬兰 · 1917年", "intro": "芬兰独立前后发行的邮票，正值芬兰脱离俄国统治的历史节点，承载着该国走向独立的邮政史意义。"}, {"zh": "谷物女神邮票（色雷斯/克瑞斯票）", "meta": "法国", "intro": "法国首套邮票以谷物女神刻瑞斯头像为主图，设计典雅经典，是法国邮票的象征，同名系列在世界集邮界享有盛誉。"}, {"zh": "法属大洋洲（波利尼西亚）早期邮票", "meta": "法属波利尼西亚 · 1893年", "intro": "法属太平洋殖民地在通用殖民地邮票上加盖发行的早期票品，是研究法国太平洋殖民邮政史的重要资料。"}, {"zh": "格鲁吉亚第一共和国邮票", "meta": "格鲁吉亚 · 1919年", "intro": "格鲁吉亚民主共和国短暂独立期间发行的邮票，主图为圣乔治屠龙图案，存留该国独立时期的历史印记。"}, {"zh": "黄金海岸早期邮票", "meta": "加纳（时为黄金海岸） · 1884年", "intro": "英属黄金海岸（今加纳）早期发行的邮票，以维多利亚女王像为主图，是西非英属殖民地邮政史的早期见证。"}, {"zh": "直布罗陀1889年邮票", "meta": "直布罗陀（英属） · 1889年", "intro": "直布罗陀早期发行的邮票，面值采用西班牙货币单位标注，反映了该地独特的地缘与邮政历史背景。"}, {"zh": "希腊1913年邮票", "meta": "希腊 · 1913年", "intro": "巴尔干战争后希腊发行的邮票，沿用以赫尔墨斯等神话题材为主的设计传统，记录希腊领土扩张时期的历史。"}, {"zh": "格陵兰1916年邮票", "meta": "格陵兰 · 1916", "intro": "丹麦为格陵兰发行的早期地方邮票，以极地风光与因纽特生活为题材，是北极地区邮政史的珍贵见证。"}, {"zh": "关岛1899年邮票", "meta": "关岛 · 1899", "intro": "美西战争后美国接管关岛，将西班牙旧票加盖改值使用，反映殖民地邮政过渡期的特殊历史。"}, {"zh": "危地马拉1871年邮票", "meta": "危地马拉 · 1871", "intro": "危地马拉早期邮票，采用国徽与自由女神等图案，是中美洲邮政独立发展的早期实物。"}, {"zh": "香港1891年邮票", "meta": "香港 · 1891", "intro": "英国殖民地香港发行的维多利亚女王头像邮票，是香港早期邮政与英属殖民地邮票体系的代表。"}, {"zh": "匈牙利1868年邮票", "meta": "匈牙利 · 1868", "intro": "奥匈帝国妥协后匈牙利发行的早期邮票，以弗朗茨·约瑟夫头像为主图，标志匈牙利邮政独立。"}, {"zh": "冰岛1882年邮票", "meta": "冰岛 · 1882", "intro": "冰岛早期邮票，以丹麦国王头像为主图，反映冰岛在丹麦统治下的邮政状况，是北欧集邮珍品。"}, {"zh": "印度1902年邮票", "meta": "印度 · 1902", "intro": "英属印度爱德华七世头像邮票，是英国王室邮票在印度次大陆的延续，见证殖民时期邮政体系。"}, {"zh": "印度尼西亚1943年邮票", "meta": "印度尼西亚 · 1943", "intro": "日本占领时期发行的邮票，带有占领当局印记，是二战东南亚邮政史与印尼独立前的重要物证。"}, {"zh": "伊拉克1918年邮票", "meta": "伊拉克 · 1918", "intro": "一战后奥斯曼帝国解体，伊拉克在英国托管下发行的早期邮票，标志现代伊拉克邮政的开端。"}, {"zh": "意大利1852年邮票", "meta": "意大利 · 1852", "intro": "意大利统一前撒丁王国发行的邮票，是意大利半岛早期邮票之一，见证统一运动前的分裂邮政格局。"}, {"zh": "牙买加1860年邮票", "meta": "牙买加 · 1860", "intro": "英国殖民地牙买加发行的维多利亚女王头像邮票，是加勒比地区早期邮政与英属殖民地邮票的代表。"}, {"zh": "日本1872年邮票", "meta": "日本 · 1872", "intro": "明治维新后日本发行的早期邮票，采用龙纹等传统图案，是日本近代邮政创立时期的珍贵实物。"}, {"zh": "哈萨克斯坦邮票", "meta": "哈萨克斯坦", "intro": "哈萨克斯坦独立后发行的邮票，常以民族图案与草原文化为题材，是中亚新独立国家邮政的代表。"}, {"zh": "肯尼亚邮票", "meta": "肯尼亚", "intro": "肯尼亚发行的邮票，多以野生动物与自然风光为题材，展现东非国家邮政与旅游文化的特色。"}, {"zh": "老挝1951年邮票", "meta": "老挝 · 1951", "intro": "法属印度支那时期老挝发行的邮票，带有法国殖民邮政印记，是老挝邮政史与东南亚殖民地邮票的见证。"}, {"zh": "印度1856年邮票", "meta": "印度 · 1856", "intro": "英属印度早期邮票，是亚洲最早发行邮票的地区之一，见证英国殖民邮政在印度的建立与扩展。"}, {"zh": "利比亚1921年邮票", "meta": "利比亚 · 1921", "intro": "意大利殖民统治时期利比亚发行的邮票，带有意大利邮政印记，反映北非殖民地邮政的历史面貌。"}, {"zh": "列支敦士登1921年邮票", "meta": "列支敦士登 · 1921", "intro": "列支敦士登早期邮票，以王室肖像与国徽为题材，是这一欧洲小国公国邮政与集邮传统的开端。"}, {"zh": "立陶宛1920年邮票", "meta": "立陶宛 · 1920", "intro": "立陶宛独立后发行的早期邮票，带有民族象征图案，见证一战后波罗的海国家重建邮政的历史。"}, {"zh": "卢森堡1883年邮票", "meta": "卢森堡 · 1883", "intro": "卢森堡大公国早期邮票，以王室肖像为主图，是欧洲小国邮政与卢森堡集邮传统的珍贵实物。"}, {"zh": "马达加斯加1886年邮票", "meta": "马达加斯加 · 1886", "intro": "马达加斯加王国时期发行的早期邮票，采用本地文字与法文双语设计，反映该国在被法国殖民前夕的邮政自主与独特文化面貌。"}, {"zh": "马来西亚1892年邮票", "meta": "马来西亚 · 1892", "intro": "英属马来亚时期各州发行的邮票，常见各州苏丹肖像或州徽图案，是研究马来半岛殖民邮政体系与地方认同的重要实物。"}, {"zh": "马耳他1863年邮票", "meta": "马耳他 · 1863", "intro": "马耳他早期邮票以英国君主肖像为主图，体现其作为英国地中海殖民地邮政的身份，是英联邦邮政史中的经典早期票品。"}, {"zh": "毛里求斯1859年邮票", "meta": "毛里求斯 · 1859", "intro": "毛里求斯“邮局”与“邮资已付”系列之后的早期票品，该岛因世界首枚殖民地邮票而闻名，此票延续其邮政传奇。"}, {"zh": "墨西哥1864年邮票", "meta": "墨西哥 · 1864", "intro": "墨西哥马克西米利安皇帝时期发行的邮票，带有帝国鹰徽与君主肖像，见证法国干涉墨西哥的短暂帝制历史，极具史料价值。"}, {"zh": "摩尔多瓦邮票", "meta": "摩尔多瓦", "intro": "摩尔多瓦独立后发行的邮票，常以传统刺绣、修道院与民俗为主题，展现这个东欧小国的文化传承与独立邮政的建立。"}, {"zh": "摩纳哥1891年邮票", "meta": "摩纳哥 · 1891", "intro": "摩纳哥公国早期邮票，以亲王肖像为主图，体现格里马尔迪家族统治下的公国邮政特色，是摩纳哥集邮传统的开端之一。"}, {"zh": "蒙古1924年邮票", "meta": "蒙古 · 1924", "intro": "蒙古人民共和国成立初期发行的邮票，采用传统蒙古文与索永布等民族符号，反映蒙古从封建转向共和的邮政与政治变革。"}, {"zh": "黑山1874年邮票", "meta": "黑山 · 1874", "intro": "黑山公国时期发行的早期邮票，以君主肖像与国徽为图案，见证巴尔干小国争取独立与国际邮政承认的历史进程。"}, {"zh": "墨西哥1856年邮票", "meta": "墨西哥 · 1856", "intro": "墨西哥早期邮票，采用鹰徽图案并常加盖地名以区分使用地，是拉丁美洲邮政史与地方加盖票研究的重要对象。"}, {"zh": "莫桑比克1877年邮票", "meta": "莫桑比克 · 1877", "intro": "葡属莫桑比克早期邮票，以葡萄牙君主肖像为主图，体现殖民地邮政依附宗主国的模式，是非洲葡语区邮政史的实物见证。"}, {"zh": "俄罗斯1857年邮票", "meta": "俄罗斯 · 1857", "intro": "俄罗斯帝国早期邮票，以双头鹰国徽与沙皇纹章为图案，采用独特的俄式齿孔与纸张，是俄国邮政现代化起步的重要标志。"}, {"zh": "新西兰1901年邮票", "meta": "新西兰 · 1901", "intro": "新西兰“便士宇宙”系列邮票，以毛利人、几维鸟与风景为图，是新西兰最具代表性的经典票品，深受集邮者喜爱。"}, {"zh": "挪威1872年邮票", "meta": "挪威 · 1872", "intro": "挪威早期邮票以邮政号角与王冠为标志性图案，体现斯堪的纳维亚邮政传统，是北欧古典邮票中的经典系列。"}, {"zh": "巴基斯坦邮票", "meta": "巴基斯坦", "intro": "巴基斯坦独立后发行的邮票，常以清真寺、国父真纳与民族象征为主题，展现建国初期的国家认同与伊斯兰文化特色。"}, {"zh": "巴拿马1930年邮票", "meta": "巴拿马 · 1930", "intro": "巴拿马运河相关题材邮票，反映运河开通后该国作为国际航运枢纽的地位，是运河邮政史与拉美航空邮政的重要资料。"}, {"zh": "巴布亚新几内亚1897年邮票", "meta": "巴布亚新几内亚 · 1897", "intro": "德属新几内亚时期邮票，常加盖“Deutsch-Neu-Guinea”字样，见证太平洋殖民地邮政与德国殖民扩张的历史。"}, {"zh": "巴拉圭1870年邮票", "meta": "巴拉圭 · 1870", "intro": "巴拉圭早期邮票，以共和国徽章与自由帽为图案，反映该国在三国同盟战争后的重建与邮政体系的确立。"}, {"zh": "秘鲁1871年邮票", "meta": "秘鲁 · 1871", "intro": "秘鲁早期邮票以太阳神徽与国徽为图，体现印加文化象征与共和国邮政的结合，是南美古典邮票的重要组成。"}, {"zh": "波兰1919年邮票", "meta": "波兰 · 1919", "intro": "波兰复国后发行的首批邮票，常以白鹰国徽与历史人物为主题，象征一战后波兰重获独立与邮政主权的恢复。"}];
+var THEMES = ["blue","black","brown","beige","midnight","pine"];
+var SLOTS = [ [5,1],[69,0],[37,21],[78,51],[11,50] ];
+var SLOTS_M = [ [2,0],[60,0],[32,28],[64,50],[4,56] ];
+
+function todayKey() {
+  try {
+    return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  } catch(e) {
+    var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  }
+}
+function seedFrom(str) {
+  var h=2166136261;
+  for (var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+  return h>>>0;
+}
+function mulberry32(a){
+  return function(){
+    a|=0; a=a+0x6D2B79F5|0;
+    var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+var rnd = mulberry32(seedFrom(todayKey()));
+function shuffle(arr){
+  arr=arr.slice();
+  for (var i=arr.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  return arr;
+}
+
+document.body.setAttribute("data-theme", THEMES[Math.floor(rnd()*THEMES.length)]);
+var picked = shuffle(STAMPS.map(function(_,i){return i;})).slice(0,5);
+var mobile = window.matchMedia("(max-width:760px)").matches;
+var slots = shuffle(mobile?SLOTS_M:SLOTS);
+var album = document.getElementById("album");
+
+SITES.forEach(function(site,i){
+  var st = STAMPS[picked[i]];
+  var a = document.createElement("a");
+  a.className="stamp"; a.href=site.url;
+  a.title = st.n; a.dataset.site = i; a.dataset.stamp = picked[i];
+  var jx=(rnd()*5-2.5), jy=(rnd()*5-2.5);
+  a.style.left = Math.max(0,Math.min(84,slots[i][0]+jx))+"%";
+  a.style.top  = Math.max(0,Math.min(62,slots[i][1]+jy))+"%";
+  a.style.setProperty("--rot",(rnd()*18-9).toFixed(1)+"deg");
+  a.style.setProperty("--sc",(0.92+rnd()*0.22).toFixed(2));
+  a.style.zIndex = 2+Math.floor(rnd()*4);
+  a.style.animationDelay = (rnd()*4).toFixed(1)+"s";
+  a.innerHTML = '<div class="frame"><div class="art"><img src="'+st.f+'" alt="'+st.n+'" loading="lazy" onerror="this.onerror=null;this.src=\''+st.local+'\'"></div></div>'
+              + '<div class="label">'+site.name+'</div>';
+  album.appendChild(a);
+});
+
+(function(){
+  var stamps=Array.prototype.slice.call(album.querySelectorAll(".stamp"));
+  var current=null;
+  var isTouch=window.matchMedia("(hover: none)").matches;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var intro=document.getElementById("intro");
+  function show(s){
+    if(current===s) return;
+    current=s; album.classList.add("focused");
+    stamps.forEach(function(x){x.classList.toggle("active",x===s);});
+    var site=SITES[+s.dataset.site];
+    document.getElementById("intro-title").textContent=site.title;
+    document.getElementById("intro-url").textContent=site.domain;
+    document.getElementById("intro-desc").textContent=site.desc;
+    var si=STAMP_INTROS[+s.dataset.stamp];
+    document.getElementById("stamp-name").textContent="本枚邮票 · "+si.zh+"（"+si.meta+"）";
+    document.getElementById("stamp-desc").textContent=si.intro;
+    intro.classList.add("visible");
+  }
+  function clear(){
+    if(!current) return;
+    current=null; album.classList.remove("focused");
+    intro.classList.remove("visible");
+    stamps.forEach(function(x){
+      x.classList.remove("active");
+      x.style.setProperty("--tiltX","0deg"); x.style.setProperty("--tiltY","0deg");
+    });
+  }
+  stamps.forEach(function(s){
+    s.addEventListener("mouseenter",function(){ if(!isTouch) show(s); });
+    s.addEventListener("focus",function(){ show(s); });
+    s.addEventListener("blur",function(){ if(!isTouch) clear(); });
+    s.addEventListener("click",function(e){
+      if(isTouch && current!==s){ e.preventDefault(); show(s); }
+    });
+  });
+  album.addEventListener("mouseleave",function(){ if(!isTouch) clear(); });
+  document.addEventListener("click",function(e){
+    if(isTouch && current && !album.contains(e.target)) clear();
+  });
+  if(!isTouch && !reduced){
+    album.addEventListener("mousemove",function(e){
+      if(!current) return;
+      var r=current.getBoundingClientRect();
+      var dx=Math.max(-.6,Math.min(.6,(e.clientX-(r.left+r.width/2))/r.width));
+      var dy=Math.max(-.6,Math.min(.6,(e.clientY-(r.top+r.height/2))/r.height));
+      current.style.setProperty("--tiltY",(dx*9).toFixed(2)+"deg");
+      current.style.setProperty("--tiltX",(-dy*9).toFixed(2)+"deg");
+    });
+  }
+})();
+</script>
+</body>
+</html>
