@@ -18,17 +18,17 @@ section{margin-top:38px}
 section h2{font-family:'Ma Shan Zheng',cursive;font-weight:400;font-size:30px;color:#1d3a5f;margin:0 0 4px}
 section h2 .en{font-family:'Noto Serif SC',serif;font-size:13px;color:#5b7a99;letter-spacing:.12em;margin-left:10px}
 section h2 .cnt{font-family:'Noto Serif SC',serif;font-size:13px;color:#b3541e;margin-left:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 22px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 22px;margin-top:16px;align-items:start}
 .stamp{margin:0;text-align:center;cursor:pointer;outline:none}
 .frame{background:#fff;padding:7px;border:1px dashed #c3d4e6;box-shadow:0 3px 10px rgba(29,58,95,.14);transition:transform .22s ease,box-shadow .22s ease}
 .stamp:nth-child(odd) .frame{transform:rotate(-1.1deg)}
 .stamp:nth-child(even) .frame{transform:rotate(1deg)}
 .stamp:hover .frame,.stamp:focus .frame,.stamp.on .frame{transform:rotate(0) translateY(-5px) scale(1.05);box-shadow:0 14px 28px rgba(29,58,95,.25);border-color:#7fa8cc}
-.frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fafafa}
+.frame img{display:block;width:100%;height:auto;background:#fafafa}
 figcaption{font-size:13px;color:#41597a;margin-top:8px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
 figcaption.feat{font-family:'Ma Shan Zheng',cursive;font-size:17px;color:#1d3a5f}
 .more{display:flex;align-items:center;justify-content:center;text-decoration:none}
-.more .frame{width:100%;aspect-ratio:4/5.9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-style:dashed;background:rgba(255,255,255,.65)}
+.more .frame{width:100%;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-style:dashed;background:rgba(255,255,255,.65)}
 .more .big{font-family:'Ma Shan Zheng',cursive;font-size:30px;color:#1d3a5f}
 .more .small{font-size:12px;color:#5b7a99;letter-spacing:.1em}
 .more:hover .frame{transform:translateY(-5px);border-color:#7fa8cc;box-shadow:0 14px 28px rgba(29,58,95,.25)}
@@ -41,12 +41,32 @@ padding:16px 22px 14px;opacity:0;pointer-events:none;transition:opacity .25s eas
 #intro p{margin:8px 0 0;font-size:14px;line-height:1.85;color:#41597a}
 footer{text-align:center;color:#5b7a99;font-size:12px;padding:0 20px 40px}
 footer a{color:#5b7a99}
+
+section{scroll-margin-top:24px}
+#cnav{position:fixed;left:max(14px,calc(50% - 772px));top:110px;width:158px;max-height:calc(100vh - 150px);overflow-y:auto;padding:4px 10px 12px 2px;scrollbar-width:thin;z-index:15}
+#cnav .ttl{font-family:'Ma Shan Zheng',cursive;font-size:19px;color:#1d3a5f;margin-bottom:8px}
+#cnav .grp{margin-top:10px}
+#cnav .letter{font-size:11px;letter-spacing:.24em;color:#b3541e;font-weight:600;margin-bottom:3px}
+#cnav a{display:block;color:#41597a;text-decoration:none;font-size:13.5px;line-height:1.95;padding-left:8px;border-left:2px solid transparent}
+#cnav a:hover{color:#1d3a5f}
+#cnav a.on{color:#1d3a5f;border-left-color:#b3541e;font-weight:600}
+#cnav a .n{color:#93a9c0;font-size:11px;margin-left:5px}
+@media(max-width:1439px){
+ #cnav{position:sticky;top:0;left:auto;width:auto;max-height:none;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+  max-width:1180px;margin:14px auto 0;padding:10px 24px;background:rgba(244,248,252,.92);backdrop-filter:blur(6px);border-bottom:1px solid #d7e6f5}
+ #cnav .ttl{display:none}
+ #cnav .grp{display:inline;margin:0}
+ #cnav .letter{display:inline;margin:0 4px 0 14px}
+ #cnav a{display:inline;padding:0 6px;border-left:0}
+ #cnav a.on{border-left:0;text-decoration:underline;text-underline-offset:4px}
+}
 </style></head><body>
 <header>
 <a href="/">← 回展示页</a>
 <h1>邮票集</h1>
 <p class="sub" id="sub">按国家分类 · 图源直挂 Wikimedia Commons · 悬停查看简介</p>
 </header>
+<nav id="cnav" aria-label="国家快捷导航"></nav>
 <main id="main"></main>
 <div id="intro" role="status"><h2></h2><div class="meta"></div><p></p></div>
 <footer>邮票图片来自 Wikimedia Commons · <a href="/">回展示页</a></footer>
@@ -71,7 +91,8 @@ function stampEl(d){
  f.appendChild(fr);f.appendChild(cap);
  f.addEventListener('mouseenter',function(){show(f)});
  f.addEventListener('focus',function(){show(f)});
- f.addEventListener('click',function(){show(f)});
+ f.title='点击查看图源页（Wikimedia Commons）';
+ f.addEventListener('click',function(){if(d.file)window.open('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(d.file.replace(/ /g,'_')),'_blank','noopener');});
  return f;
 }
 document.addEventListener('mouseleave',function(){box.classList.remove('on')});
@@ -85,7 +106,7 @@ function render(){
  var main=document.getElementById('main');main.innerHTML='';
  var per=cols()*2;
  DATA.countries.forEach(function(c){
-  var sec=document.createElement('section');
+  var sec=document.createElement('section');sec.id='c-'+c.en.replace(/[^A-Za-z0-9]+/g,'-');
   var h=document.createElement('h2');
   h.innerHTML=c.zh+'<span class="en">'+c.en+'</span><span class="cnt">'+c.stamps.length+' 枚</span>';
   sec.appendChild(h);
@@ -114,10 +135,36 @@ function observeSections(){
  },{rootMargin:'600px'});
  document.querySelectorAll('section').forEach(function(sec){io.observe(sec);});
 }
+
+var PINYIN={"阿塞拜疆": {"i": "A", "py": "asaibaijiang"}, "墨西哥": {"i": "M", "py": "moxige"}, "美国": {"i": "M", "py": "meiguo"}, "摩尔多瓦": {"i": "M", "py": "moerduowa"}, "玻利维亚": {"i": "B", "py": "boliweiya"}, "格鲁吉亚": {"i": "G", "py": "gelujiya"}, "芬兰": {"i": "F", "py": "fenlan"}, "白俄罗斯": {"i": "B", "py": "baieluosi"}, "肯尼亚": {"i": "K", "py": "kenniya"}, "古巴": {"i": "G", "py": "guba"}, "英国": {"i": "Y", "py": "yingguo"}, "意大利": {"i": "Y", "py": "yidali"}, "安哥拉": {"i": "A", "py": "angela"}, "匈牙利": {"i": "X", "py": "xiongyali"}, "马来西亚": {"i": "M", "py": "malaixiya"}, "马耳他": {"i": "M", "py": "maerta"}, "中国": {"i": "Z", "py": "zhongguo"}, "荷兰": {"i": "H", "py": "helan"}, "印度": {"i": "Y", "py": "yindu"}, "毛里求斯": {"i": "M", "py": "maoliqiusi"}, "香港": {"i": "X", "py": "xianggang"}, "奥地利": {"i": "A", "py": "aodili"}, "立陶宛": {"i": "L", "py": "litaowan"}, "俄罗斯": {"i": "E", "py": "eluosi"}, "希腊": {"i": "X", "py": "xila"}, "夏威夷": {"i": "X", "py": "xiaweiyi"}, "瑞士": {"i": "R", "py": "ruishi"}, "黑山": {"i": "H", "py": "heishan"}, "澳大利亚": {"i": "A", "py": "aodaliya"}, "莫桑比克": {"i": "M", "py": "mosangbike"}, "利比亚": {"i": "L", "py": "libiya"}, "印度尼西亚": {"i": "Y", "py": "yindunixiya"}, "德国": {"i": "D", "py": "deguo"}, "加拿大": {"i": "J", "py": "jianada"}, "埃及": {"i": "A", "py": "aiji"}, "日本": {"i": "R", "py": "riben"}, "波兰": {"i": "B", "py": "bolan"}, "波斯尼亚和黑塞哥维那": {"i": "B", "py": "bosiniyaheheisaigeweina"}, "缅甸": {"i": "M", "py": "miandian"}, "蒙古": {"i": "M", "py": "menggu"}, "阿富汗": {"i": "A", "py": "afuhan"}, "伊拉克": {"i": "Y", "py": "yilake"}, "文莱": {"i": "W", "py": "wenlai"}, "斐济": {"i": "F", "py": "feiji"}, "比利时": {"i": "B", "py": "bilishi"}, "英属圭亚那": {"i": "Y", "py": "yingshuguiyana"}, "马达加斯加": {"i": "M", "py": "madajiasijia"}, "丹麦": {"i": "D", "py": "danmai"}, "卢森堡": {"i": "L", "py": "lusenbao"}, "塞浦路斯": {"i": "S", "py": "saipulusi"}, "巴巴多斯": {"i": "B", "py": "babaduosi"}, "牙买加": {"i": "Y", "py": "yamaijia"}, "瑞典": {"i": "R", "py": "ruidian"}, "直布罗陀": {"i": "Z", "py": "zhibuluotuo"}, "冰岛": {"i": "B", "py": "bingdao"}, "加纳": {"i": "J", "py": "jiana"}, "喀麦隆": {"i": "K", "py": "kamailong"}, "巴布亚新几内亚": {"i": "B", "py": "babuyaxinjineiya"}, "巴西": {"i": "B", "py": "baxi"}, "法国": {"i": "F", "py": "faguo"}, "百慕大": {"i": "B", "py": "baimuda"}, "葡萄牙": {"i": "P", "py": "putaoya"}, "阿尔及利亚": {"i": "A", "py": "aerjiliya"}, "克罗地亚": {"i": "K", "py": "keluodiya"}, "关岛": {"i": "G", "py": "guandao"}, "危地马拉": {"i": "W", "py": "weidimala"}, "厄瓜多尔": {"i": "E", "py": "eguaduoer"}, "哈萨克斯坦": {"i": "H", "py": "hasakesitan"}, "埃塞俄比亚": {"i": "A", "py": "aisaiebiya"}, "巴基斯坦": {"i": "B", "py": "bajisitan"}, "巴拿马": {"i": "B", "py": "banama"}, "挪威": {"i": "N", "py": "nuowei"}, "新西兰": {"i": "X", "py": "xinxilan"}, "格陵兰": {"i": "G", "py": "gelinglan"}, "法属波利尼西亚": {"i": "F", "py": "fashubolinixiya"}, "老挝": {"i": "L", "py": "laowo"}, "西班牙": {"i": "X", "py": "xibanya"}, "阿根廷": {"i": "A", "py": "agenting"}, "列支敦士登": {"i": "L", "py": "liezhidunshideng"}, "巴拉圭": {"i": "B", "py": "balagui"}, "摩纳哥": {"i": "M", "py": "monage"}, "秘鲁": {"i": "M", "py": "milu"}};
+function buildNav(){
+ var nav=document.getElementById('cnav');
+ var list=DATA.countries.map(function(c){
+   var p=PINYIN[c.zh]||{i:'#',py:c.zh};
+   return {zh:c.zh,en:c.en,n:c.stamps.length,i:p.i,py:p.py};
+ }).sort(function(a,b){return a.py<b.py?-1:a.py>b.py?1:0});
+ var html='<div class="ttl">国家导航</div>',cur='';
+ list.forEach(function(c){
+   if(c.i!==cur){cur=c.i;html+='<div class="grp"><div class="letter">'+cur+'</div></div>';}
+   html+='<a href="#c-'+c.en.replace(/[^A-Za-z0-9]+/g,'-')+'" data-sec="c-'+c.en.replace(/[^A-Za-z0-9]+/g,'-')+'">'+c.zh+'<span class="n">'+c.n+'</span></a>';
+ });
+ nav.innerHTML=html;
+ var io=new IntersectionObserver(function(es){
+   es.forEach(function(e){
+     if(e.isIntersecting){
+       nav.querySelectorAll('a.on').forEach(function(a){a.classList.remove('on')});
+       var a=nav.querySelector('a[data-sec="'+e.target.id+'"]');
+       if(a){a.classList.add('on');a.scrollIntoView({block:'nearest'});}
+     }
+   });
+ },{rootMargin:'-10% 0px -75% 0px'});
+ document.querySelectorAll('section').forEach(function(sec){io.observe(sec);});
+}
+
 fetch('data.json').then(function(r){return r.json();}).then(function(d){
  DATA=d;
  document.getElementById('sub').textContent='按国家分类 · '+d.countries.length+' 个国家 / 地区 · 共 '+d.total+' 枚 · 图源直挂 Wikimedia Commons · 悬停查看简介';
- render();observeSections();
- var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){render();observeSections();},200);});
+ render();observeSections();buildNav();
+ var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){render();observeSections();buildNav();},200);});
 });
 </script></body></html>
