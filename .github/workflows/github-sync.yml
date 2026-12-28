@@ -1,0 +1,38 @@
+name: Sync GitHub Activity & Pinned Repos
+
+on:
+  schedule:
+    - cron: "19 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-profile-data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch heatmap and pinned repos data
+        run: |
+          python3 scripts/fetch_github_contributions.py
+          python3 scripts/fetch_github_pinned.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/github-activity.json data/github-pinned.json; then
+            echo "No data changes."
+            exit 0
+          fi
+          git add data/github-activity.json data/github-pinned.json
+          git commit -m "chore: sync GitHub activity and pinned repos"
+          git push origin HEAD:main

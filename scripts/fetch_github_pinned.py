@@ -44,8 +44,9 @@ def via_gh():
 
 
 def via_html():
+    curl = shutil.which("curl") or "curl"
     res = subprocess.run(
-        ["/usr/bin/curl", "-fsSL", "--max-time", "30",
+        [curl, "-fsSL", "--max-time", "30",
          "-A", "Mozilla/5.0 (compatible; ayok-pinned-sync/1.0)", "https://github.com/orderye"],
         capture_output=True, text=True, check=True,
     )

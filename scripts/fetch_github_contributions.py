@@ -1,5 +1,6 @@
 import json
 import re
+import shutil
 import subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -9,8 +10,9 @@ OUT_PATH = Path(__file__).resolve().parent.parent / "data" / "github-activity.js
 
 
 def fetch_fragment():
+    curl = shutil.which("curl") or "curl"
     res = subprocess.run(
-        ["/usr/bin/curl", "-fsSL", "--max-time", "30",
+        [curl, "-fsSL", "--max-time", "30",
          "-A", "Mozilla/5.0 (compatible; ayok-activity-sync/1.0)", CONTRIB_URL],
         capture_output=True, text=True, check=True,
     )
