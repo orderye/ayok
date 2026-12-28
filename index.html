@@ -12,11 +12,11 @@
 <style>
   :root{
     --bg:#f4f1ea; --text:#2a2a28; --muted:#7a776d; --link:#2a2a28; --rule:#d9d4c6; --card:#ffffff;
-    --lv0:#ebedf0; --lv1:#9be9a8; --lv2:#40c463; --lv3:#30a14e; --lv4:#216e39;
+    --lv0:#e6e0d2; --lv1:#f5d5b8; --lv2:#e8a675; --lv3:#cd7741; --lv4:#9e451f;
   }
   [data-theme="dark"]{
     --bg:#15161a; --text:#e7e5df; --muted:#8c8a82; --link:#e7e5df; --rule:#2d2f36; --card:#1b1c21;
-    --lv0:#161b22; --lv1:#0e4429; --lv2:#006d32; --lv3:#26a641; --lv4:#39d353;
+    --lv0:#232428; --lv1:#472a1c; --lv2:#7a4323; --lv3:#b35d2e; --lv4:#e0864f;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -49,55 +49,44 @@
   .links a:hover{border-color:var(--text);}
   .links .sep{margin:0 10px; color:var(--rule);}
 
-  .activity-wrap{
-    position:relative; left:50%; transform:translateX(-50%);
-    width:min(880px, calc(100vw - 32px)); margin-bottom:36px;
-  }
+  .activity-wrap{margin-bottom:44px;}
   .activity-head{
-    display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;
+    display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;
   }
-  .activity-head h2{font-size:16px; font-weight:600; margin:0;}
-  .activity-head a{font-size:12px; color:var(--muted); text-decoration:none; font-family:"JetBrains Mono",monospace;}
-  .activity-head a:hover{color:var(--text);}
-  .activity-card{
-    background:var(--card); border:1px solid var(--rule); border-radius:12px;
-    padding:20px 24px 18px; box-shadow:0 4px 18px rgba(0,0,0,.03);
-  }
-  .hm-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--rule);}
-  .hm-stat .label{font-size:12px; color:var(--muted); margin-bottom:6px; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
-  .hm-stat .val{font-size:24px; font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
-  .hm-body{--cell:11.5px; --gap:3px; display:flex; gap:8px; align-items:flex-start;}
+  .activity-head h2{font-size:15px; font-weight:600; margin:0; letter-spacing:.04em;}
+  .activity-head a{font-size:13px; color:var(--muted); text-decoration:none; border-bottom:1px solid var(--rule);}
+  .activity-head a:hover{color:var(--text); border-color:var(--text);}
+  .hm-summary{font-size:12.5px; color:var(--muted); margin:0 0 16px; letter-spacing:.02em;}
+  .hm-body{--cell:8.5px; --gap:2.5px; display:flex; gap:8px; align-items:flex-start;}
   .hm-weekdays{
-    display:grid; grid-template-rows:repeat(7,var(--cell)); row-gap:var(--gap); flex:0 0 36px;
-    font-size:11px; color:var(--muted); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    display:grid; grid-template-rows:repeat(7,var(--cell)); row-gap:var(--gap); flex:0 0 28px;
+    font-size:10px; color:var(--muted); line-height:1; letter-spacing:.02em;
   }
   .hm-weekdays span{display:flex; align-items:center; height:var(--cell);}
   .hm-scroll{overflow-x:auto; flex:1; padding-bottom:4px;}
   .hm-inner{min-width:calc(var(--cols, 54) * (var(--cell) + var(--gap)));}
-  .hm-months{display:grid; grid-template-columns:repeat(var(--cols), var(--cell)); column-gap:var(--gap); height:16px; margin-bottom:6px;}
-  .hm-months span{font-size:11px; color:var(--muted); white-space:nowrap; line-height:16px; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .hm-months{display:grid; grid-template-columns:repeat(var(--cols), var(--cell)); column-gap:var(--gap); height:15px; margin-bottom:5px;}
+  .hm-months span{font-size:10.5px; color:var(--muted); white-space:nowrap; line-height:15px;}
   .hm-grid{display:grid; grid-template-rows:repeat(7,var(--cell)); grid-template-columns:repeat(var(--cols), var(--cell)); gap:var(--gap);}
-  .hm-cell{border-radius:3px; width:var(--cell); height:var(--cell);}
+  .hm-cell{border-radius:2.5px; width:var(--cell); height:var(--cell);}
   .hm-cell.lv-0{background:var(--lv0);}
   .hm-cell.lv-1{background:var(--lv1);}
   .hm-cell.lv-2{background:var(--lv2);}
   .hm-cell.lv-3{background:var(--lv3);}
   .hm-cell.lv-4{background:var(--lv4);}
   .hm-legend{
-    display:flex; align-items:center; justify-content:flex-end; gap:5px; margin-top:10px;
-    font-size:11px; color:var(--muted); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    display:flex; align-items:center; justify-content:flex-end; gap:4px; margin-top:10px;
+    font-size:11px; color:var(--muted);
   }
-  .hm-legend i{display:inline-block; width:12px; height:12px; border-radius:3px;}
+  .hm-legend i{display:inline-block; width:9px; height:9px; border-radius:2px;}
   .hm-tip{
     position:fixed; z-index:50; pointer-events:none; opacity:0;
-    background:#262626; color:#fff; font-size:11.5px; padding:5px 9px; border-radius:5px;
-    font-family:-apple-system,"PingFang SC",sans-serif; white-space:nowrap;
-    transform:translate(-50%, -100%); transition:opacity .12s ease;
+    background:var(--text); color:var(--bg); font-size:11.5px; padding:5px 9px; border-radius:5px;
+    white-space:nowrap; transform:translate(-50%, -100%); transition:opacity .12s ease;
   }
   .hm-tip.on{opacity:1;}
   @media (max-width:760px){
-    .hm-stats{grid-template-columns:repeat(2,1fr); gap:14px 10px;}
-    .activity-card{padding:16px 14px 14px;}
+    .hm-scroll{overflow-x:auto;}
   }
   nav.tabs{
     width:100%; max-width:680px; margin:auto auto 0; padding:18px 24px 28px;
@@ -141,26 +130,24 @@
   <section class="activity-wrap" aria-label="GitHub 贡献热力图">
     <div class="activity-head">
       <h2>GitHub 贡献</h2>
-      <a href="https://github.com/orderye" target="_blank" rel="noopener">github.com/orderye ↗</a>
+      <a href="https://github.com/orderye" target="_blank" rel="noopener">orderye ↗</a>
     </div>
-    <div class="activity-card">
-      <div class="hm-stats" id="hmStats"></div>
-      <div class="hm-body">
-        <div class="hm-weekdays">
-          <span>周日</span><span></span><span>周二</span><span></span><span>周四</span><span></span><span>周六</span>
-        </div>
-        <div class="hm-scroll">
-          <div class="hm-inner" id="hmInner">
-            <div class="hm-months" id="hmMonths"></div>
-            <div class="hm-grid" id="hmGrid"></div>
-          </div>
+    <p class="hm-summary" id="hmStats"></p>
+    <div class="hm-body">
+      <div class="hm-weekdays">
+        <span>周日</span><span></span><span>周二</span><span></span><span>周四</span><span></span><span>周六</span>
+      </div>
+      <div class="hm-scroll">
+        <div class="hm-inner" id="hmInner">
+          <div class="hm-months" id="hmMonths"></div>
+          <div class="hm-grid" id="hmGrid"></div>
         </div>
       </div>
-      <div class="hm-legend">
-        <span>不活跃</span>
-        <i style="background:var(--lv0)"></i><i style="background:var(--lv1)"></i><i style="background:var(--lv2)"></i><i style="background:var(--lv3)"></i><i style="background:var(--lv4)"></i>
-        <span>活跃</span>
-      </div>
+    </div>
+    <div class="hm-legend">
+      <span>不活跃</span>
+      <i style="background:var(--lv0)"></i><i style="background:var(--lv1)"></i><i style="background:var(--lv2)"></i><i style="background:var(--lv3)"></i><i style="background:var(--lv4)"></i>
+      <span>活跃</span>
     </div>
   </section>
 </main>
@@ -224,15 +211,8 @@
     }).then(function(data){
       var statsEl = document.getElementById('hmStats');
       if(data.stats){
-        var pairs = [
-          ['过去一年贡献', data.stats.total],
-          ['活跃天数', data.stats.active_days],
-          ['最长连续', data.stats.longest_streak + ' 天'],
-          ['单日最高', data.stats.max_day + ' 次']
-        ];
-        statsEl.innerHTML = pairs.map(function(p){
-          return '<div class="hm-stat"><div class="label">'+p[0]+'</div><div class="val">'+p[1]+'</div></div>';
-        }).join('');
+        statsEl.textContent = '过去一年 ' + data.stats.total + ' 次贡献 · 活跃 ' + data.stats.active_days
+          + ' 天 · 最长连续 ' + data.stats.longest_streak + ' 天';
       } else {
         statsEl.style.display = 'none';
       }
@@ -282,7 +262,7 @@
         tip.classList.remove('on');
       });
     }).catch(function(){
-      document.querySelector('.activity-card').innerHTML = '<div style="font-size:13px;color:var(--muted)">热力图数据暂未生成 · <a href="https://github.com/orderye" target="_blank" rel="noopener">前往 GitHub 主页查看</a></div>';
+      document.getElementById('hmStats').textContent = '热力图数据暂未生成 · 前往 GitHub 主页查看';
     });
   })();
 </script>
