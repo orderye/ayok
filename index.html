@@ -44,10 +44,32 @@
   .intro{font-size:16px; line-height:1.9; margin-bottom:30px;}
   .intro a{color:var(--link); text-decoration-underline; text-underline-offset:3px;}
   .intro .ico{margin-right:2px;}
-  .links{font-size:14.5px; color:var(--muted); margin-bottom:36px;}
+  .links{font-size:14.5px; color:var(--muted); margin-bottom:30px;}
   .links a{color:var(--text); text-decoration:none; border-bottom:1px solid var(--rule);}
   .links a:hover{border-color:var(--text);}
   .links .sep{margin:0 10px; color:var(--rule);}
+
+  .pinned-wrap{margin-bottom:40px;}
+  .pin-grid{display:grid; grid-template-columns:1fr 1fr; column-gap:28px; row-gap:18px;}
+  .pin-item{display:block; text-decoration:none; color:var(--text);}
+  .pin-name{
+    font-size:14.5px; font-weight:600; line-height:1.35; color:var(--text);
+    display:inline-block; border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+  }
+  .pin-item:hover .pin-name{border-bottom-color:var(--rule);}
+  .pin-desc{
+    margin:5px 0 8px; font-size:12.5px; line-height:1.65; color:var(--muted);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    min-height:41px;
+  }
+  .pin-meta{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted);}
+  .pin-meta i{display:inline-block; width:9px; height:9px; border-radius:50%;}
+  .pin-meta .stars{margin-left:4px;}
+  @media (max-width:600px){
+    .pin-grid{grid-template-columns:1fr; row-gap:18px;}
+    .pin-desc{min-height:0;}
+  }
 
   .activity-wrap{margin-bottom:44px;}
   .activity-head{
@@ -127,6 +149,14 @@
     <a href="https://x.com/MrChenfox" target="_blank" rel="noopener">X</a>
   </div>
 
+  <section class="pinned-wrap" id="pinnedWrap" aria-label="GitHub 精选项目">
+    <div class="activity-head">
+      <h2>GitHub 精选</h2>
+      <a href="https://github.com/orderye?tab=repositories" target="_blank" rel="noopener">全部仓库 ↗</a>
+    </div>
+    <div class="pin-grid" id="pinGrid"></div>
+  </section>
+
   <section class="activity-wrap" aria-label="GitHub 贡献热力图">
     <div class="activity-head">
       <h2>GitHub 贡献</h2>
@@ -194,6 +224,37 @@
     if(cur === 'dark'){ document.body.setAttribute('data-theme','dark'); } else { document.body.removeAttribute('data-theme'); }
     localStorage.setItem('theme', cur);
   });
+
+  (function(){
+    fetch('data/github-pinned.json').then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function(data){
+      if(!data.repos || !data.repos.length){
+        document.getElementById('pinnedWrap').style.display = 'none';
+        return;
+      }
+      function esc(s){
+        return String(s).replace(/[&<>"']/g, function(c){
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        });
+      }
+      document.getElementById('pinGrid').innerHTML = data.repos.map(function(p){
+        var meta = '';
+        if(p.language){
+          meta += '<i style="background:'+esc(p.language_color)+'"></i><span>'+esc(p.language)+'</span>';
+        }
+        if(p.stars > 0) meta += '<span class="stars">★ ' + p.stars + '</span>';
+        return '<a class="pin-item" href="'+esc(p.url)+'" target="_blank" rel="noopener">'
+          + '<span class="pin-name">'+esc(p.name)+'</span>'
+          + (p.description ? '<p class="pin-desc">'+esc(p.description)+'</p>' : '')
+          + (meta ? '<div class="pin-meta">'+meta+'</div>' : '')
+          + '</a>';
+      }).join('');
+    }).catch(function(){
+      document.getElementById('pinnedWrap').style.display = 'none';
+    });
+  })();
 
   (function(){
     var DAYS_MS = 86400000;
