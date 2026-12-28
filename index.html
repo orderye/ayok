@@ -49,8 +49,8 @@
   .links a:hover{border-color:var(--text);}
   .links .sep{margin:0 10px; color:var(--rule);}
 
-  .pinned-wrap{margin-bottom:40px;}
-  .pin-grid{display:grid; grid-template-columns:1fr 1fr; column-gap:28px; row-gap:18px;}
+  .pinned-wrap{margin-bottom:36px;}
+  .pin-grid{display:grid; grid-template-columns:1fr 1fr; column-gap:28px; row-gap:20px;}
   .pin-item{display:block; text-decoration:none; color:var(--text);}
   .pin-name{
     font-size:14.5px; font-weight:600; line-height:1.35; color:var(--text);
@@ -61,36 +61,38 @@
   .pin-desc{
     margin:5px 0 8px; font-size:12.5px; line-height:1.65; color:var(--muted);
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-    min-height:41px;
   }
   .pin-meta{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted);}
   .pin-meta i{display:inline-block; width:9px; height:9px; border-radius:50%;}
   .pin-meta .stars{margin-left:4px;}
   @media (max-width:600px){
-    .pin-grid{grid-template-columns:1fr; row-gap:18px;}
-    .pin-desc{min-height:0;}
+    .pin-grid{grid-template-columns:1fr; row-gap:20px;}
   }
 
-  .activity-wrap{margin-bottom:44px;}
+  .activity-wrap{margin-bottom:32px;}
   .activity-head{
     display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;
   }
   .activity-head h2{font-size:15px; font-weight:600; margin:0; letter-spacing:.04em;}
   .activity-head a{font-size:13px; color:var(--muted); text-decoration:none; border-bottom:1px solid var(--rule);}
   .activity-head a:hover{color:var(--text); border-color:var(--text);}
-  .hm-summary{font-size:12.5px; color:var(--muted); margin:0 0 16px; letter-spacing:.02em;}
-  .hm-body{--cell:8.5px; --gap:2.5px; display:flex; gap:8px; align-items:flex-start;}
+  .hm-summary{font-size:12.5px; color:var(--muted); margin:0 0 14px; letter-spacing:.02em;}
+  .hm-body{--cell:10px; --gap:3px; display:flex; gap:6px; align-items:flex-start;}
   .hm-weekdays{
-    display:grid; grid-template-rows:repeat(7,var(--cell)); row-gap:var(--gap); flex:0 0 28px;
+    display:grid; grid-template-rows:repeat(7,var(--cell)); row-gap:var(--gap); flex:0 0 26px;
     font-size:10px; color:var(--muted); line-height:1; letter-spacing:.02em;
   }
   .hm-weekdays span{display:flex; align-items:center; height:var(--cell);}
-  .hm-scroll{overflow-x:auto; flex:1; padding-bottom:4px;}
-  .hm-inner{min-width:calc(var(--cols, 54) * (var(--cell) + var(--gap)));}
-  .hm-months{display:grid; grid-template-columns:repeat(var(--cols), var(--cell)); column-gap:var(--gap); height:15px; margin-bottom:5px;}
+  .hm-scroll{
+    overflow-x:auto; flex:1; min-width:0; padding:0;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .hm-scroll::-webkit-scrollbar{display:none; width:0; height:0;}
+  .hm-inner{width:max-content;}
+  .hm-months{display:grid; grid-template-columns:repeat(var(--cols), var(--cell)); column-gap:var(--gap); height:15px; margin-bottom:5px; width:max-content;}
   .hm-months span{font-size:10.5px; color:var(--muted); white-space:nowrap; line-height:15px;}
-  .hm-grid{display:grid; grid-template-rows:repeat(7,var(--cell)); grid-template-columns:repeat(var(--cols), var(--cell)); gap:var(--gap);}
-  .hm-cell{border-radius:2.5px; width:var(--cell); height:var(--cell);}
+  .hm-grid{display:grid; grid-template-rows:repeat(7,var(--cell)); grid-template-columns:repeat(var(--cols), var(--cell)); gap:var(--gap); width:max-content;}
+  .hm-cell{border-radius:2px; width:var(--cell); height:var(--cell);}
   .hm-cell.lv-0{background:var(--lv0);}
   .hm-cell.lv-1{background:var(--lv1);}
   .hm-cell.lv-2{background:var(--lv2);}
@@ -107,28 +109,26 @@
     white-space:nowrap; transform:translate(-50%, -100%); transition:opacity .12s ease;
   }
   .hm-tip.on{opacity:1;}
-  @media (max-width:760px){
-    .hm-scroll{overflow-x:auto;}
+  @media (max-width:600px){
+    .hm-weekdays{flex-basis:23px; font-size:9px;}
+    .hm-months span{font-size:10px;}
   }
   nav.tabs{
-    width:100%; max-width:680px; margin:auto auto 0; padding:18px 24px 28px;
-    display:flex; align-items:center; justify-content:space-between;
+    width:100%; max-width:680px; margin:auto auto 0; padding:16px 24px 26px;
+    display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
   }
-  nav.tabs .tabgroup{display:flex; align-items:center; gap:4px; flex-wrap:wrap;}
-  nav.tabs .pixel{width:18px; height:18px; margin-right:10px; image-rendering:pixelated; vertical-align:middle;}
-  nav.tabs .mascot{width:20px; height:20px; margin-right:8px; vertical-align:-5px;}
+  nav.tabs .tabgroup{display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; flex:1; min-width:0;}
+  nav.tabs .mascot{width:20px; height:20px; margin-right:2px; vertical-align:middle; flex:0 0 auto;}
   nav.tabs a{
-    color:var(--muted); text-decoration:none; font-size:14px; padding:2px 10px; border-radius:4px;
+    color:var(--muted); text-decoration:none; font-size:14px; padding:2px 5px; border-radius:4px;
   }
   nav.tabs a:hover{color:var(--text); background:var(--rule);}
   nav.tabs a.active{color:var(--text); font-weight:600;}
   .theme-toggle{
-    cursor:pointer; color:var(--muted); background:none; border:none; font-size:17px; padding:4px;
+    cursor:pointer; color:var(--muted); background:none; border:none; font-size:16px; padding:3px 0 3px 6px;
+    flex:0 0 auto; line-height:1.2;
   }
   .theme-toggle:hover{color:var(--text);}
-  @media (max-width:520px){
-    nav.tabs{flex-direction:column; gap:14px; align-items:flex-start;}
-  }
 </style>
 </head>
 <body>
@@ -289,26 +289,44 @@
         cellsHtml.push('<div class="hm-cell lv-'+d.level+'" data-date="'+iso+'" data-count="'+d.count+'" style="grid-column:'+(d.col+1)+';grid-row:'+(d.row+1)+'"></div>');
       });
 
-      var inner = document.getElementById('hmInner');
-      inner.style.setProperty('--cols', numCols);
+      var body = document.querySelector('.hm-body');
+      var scroller = document.querySelector('.hm-scroll');
+      document.getElementById('hmGrid').innerHTML = cellsHtml.join('');
 
       var changes = [], lastM = -1;
       for(var c=0; c<numCols; c++){
         var m = new Date(sun0 + (c*7 + 3)*DAYS_MS).getUTCMonth() + 1;
         if(m !== lastM){ changes.push({m:m, col:c}); lastM = m; }
       }
-      if(changes.length > 1 && changes[1].col - changes[0].col < 4){
-        changes.shift();
+
+      function fit(){
+        var avail = scroller.clientWidth;
+        if(!avail) return;
+        var narrow = window.innerWidth <= 600;
+        var gap = narrow ? 2 : 3;
+        var cell = Math.floor(((avail - (numCols - 1) * gap) / numCols) * 100) / 100;
+        cell = Math.max(2.5, Math.min(narrow ? 9 : 10, cell));
+        body.style.setProperty('--cell', cell + 'px');
+        body.style.setProperty('--gap', gap + 'px');
+        inner.style.setProperty('--cols', numCols);
+
+        var pitch = cell + gap;
+        var minCols = Math.max(3, Math.ceil((narrow ? 27 : 30) / pitch));
+        var list = changes.slice();
+        if(list.length > 1 && list[1].col - list[0].col < minCols) list.shift();
+        var html = '', prevCol = -999;
+        list.forEach(function(ch){
+          if(ch.col - prevCol >= minCols){
+            html += '<span style="grid-column:'+(ch.col+1)+'">'+ch.m+'月</span>';
+            prevCol = ch.col;
+          }
+        });
+        document.getElementById('hmMonths').innerHTML = html;
       }
-      var monthsHtml = '', prevCol = -10;
-      changes.forEach(function(ch){
-        if(ch.col - prevCol >= 3){
-          monthsHtml += '<span style="grid-column:'+(ch.col+1)+'">'+ch.m+'月</span>';
-          prevCol = ch.col;
-        }
-      });
-      document.getElementById('hmMonths').innerHTML = monthsHtml;
-      document.getElementById('hmGrid').innerHTML = cellsHtml.join('');
+      var inner = document.getElementById('hmInner');
+      fit();
+      window.addEventListener('resize', fit);
+      if(window.ResizeObserver) new ResizeObserver(fit).observe(scroller);
 
       var tip = document.getElementById('hmTip');
       document.getElementById('hmGrid').addEventListener('mousemove', function(e){
