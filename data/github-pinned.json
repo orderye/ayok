@@ -1,19 +1,10 @@
 {
   "repos": [
     {
-      "name": "MathCosmos",
-      "description": "40 类数学模型、114 个实体、1 座黎曼猜想巨构，装进一个可 6DoF 飞行的 WebGL 宇宙。",
-      "url": "https://github.com/orderye/MathCosmos",
-      "homepage": "",
-      "stars": 0,
-      "language": "TypeScript",
-      "language_color": "#3178c6"
-    },
-    {
       "name": "emma",
       "description": "Emma 是一个常驻菜单栏的桌面助理。用户用对话、语音说出需求，她负责记、提醒、汇总、跟踪。",
       "url": "https://github.com/orderye/emma",
-      "homepage": "",
+      "homepage": "https://orderye.github.io/emma/",
       "stars": 0,
       "language": "HTML",
       "language_color": "#e34c26"
@@ -40,7 +31,7 @@
       "name": "AI-Large-Model-Leaderboard",
       "description": "一个把公开基准换算成同一把尺子的模型排行榜：8 个数据源、7 个评测维度、双视角总分，外加一套可复核的权重矩阵与自动审核。",
       "url": "https://github.com/orderye/AI-Large-Model-Leaderboard",
-      "homepage": "",
+      "homepage": "https://orderye.github.io/AI-Large-Model-Leaderboard/",
       "stars": 0,
       "language": "TypeScript",
       "language_color": "#3178c6"
