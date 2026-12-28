@@ -12,9 +12,11 @@
 <style>
   :root{
     --bg:#f4f1ea; --text:#2a2a28; --muted:#7a776d; --link:#2a2a28; --rule:#d9d4c6; --card:#ffffff;
+    --lv0:#f2f3f5; --lv1:#ffd9c2; --lv2:#ffb88c; --lv3:#ff8742; --lv4:#ff6200;
   }
   [data-theme="dark"]{
     --bg:#15161a; --text:#e7e5df; --muted:#8c8a82; --link:#e7e5df; --rule:#2d2f36; --card:#1b1c21;
+    --lv0:#27282e; --lv1:#6b2e13; --lv2:#85370b; --lv3:#a84105; --lv4:#db5400;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -42,10 +44,61 @@
   .intro{font-size:16px; line-height:1.9; margin-bottom:30px;}
   .intro a{color:var(--link); text-decoration-underline; text-underline-offset:3px;}
   .intro .ico{margin-right:2px;}
-  .links{font-size:14.5px; color:var(--muted); margin-bottom:60px;}
+  .links{font-size:14.5px; color:var(--muted); margin-bottom:36px;}
   .links a{color:var(--text); text-decoration:none; border-bottom:1px solid var(--rule);}
   .links a:hover{border-color:var(--text);}
   .links .sep{margin:0 10px; color:var(--rule);}
+
+  .activity-wrap{
+    position:relative; left:50%; transform:translateX(-50%);
+    width:min(880px, calc(100vw - 32px)); margin-bottom:36px;
+  }
+  .activity-head{
+    display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;
+  }
+  .activity-head h2{font-size:16px; font-weight:600; margin:0;}
+  .activity-head a{font-size:12px; color:var(--muted); text-decoration:none; font-family:"JetBrains Mono",monospace;}
+  .activity-head a:hover{color:var(--text);}
+  .activity-card{
+    background:var(--card); border:1px solid var(--rule); border-radius:12px;
+    padding:20px 24px 18px; box-shadow:0 4px 18px rgba(0,0,0,.03);
+  }
+  .hm-stats{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--rule);}
+  .hm-stat .label{font-size:12px; color:var(--muted); margin-bottom:6px; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .hm-stat .val{font-size:24px; font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
+  .hm-body{--cell:11.5px; --gap:3px; display:flex; gap:8px; align-items:flex-start;}
+  .hm-weekdays{
+    display:grid; grid-template-rows:repeat(7,var(--cell)); row-gap:var(--gap); flex:0 0 36px;
+    font-size:11px; color:var(--muted); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .hm-weekdays span{display:flex; align-items:center; height:var(--cell);}
+  .hm-scroll{overflow-x:auto; flex:1; padding-bottom:4px;}
+  .hm-inner{min-width:calc(var(--cols, 54) * (var(--cell) + var(--gap)));}
+  .hm-months{display:grid; grid-template-columns:repeat(var(--cols), var(--cell)); column-gap:var(--gap); height:16px; margin-bottom:6px;}
+  .hm-months span{font-size:11px; color:var(--muted); white-space:nowrap; line-height:16px; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .hm-grid{display:grid; grid-template-rows:repeat(7,var(--cell)); grid-template-columns:repeat(var(--cols), var(--cell)); gap:var(--gap);}
+  .hm-cell{border-radius:3px; width:var(--cell); height:var(--cell);}
+  .hm-cell.lv-0{background:var(--lv0);}
+  .hm-cell.lv-1{background:var(--lv1);}
+  .hm-cell.lv-2{background:var(--lv2);}
+  .hm-cell.lv-3{background:var(--lv3);}
+  .hm-cell.lv-4{background:var(--lv4);}
+  .hm-legend{
+    display:flex; align-items:center; justify-content:flex-end; gap:5px; margin-top:10px;
+    font-size:11px; color:var(--muted); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .hm-legend i{display:inline-block; width:12px; height:12px; border-radius:3px;}
+  .hm-tip{
+    position:fixed; z-index:50; pointer-events:none; opacity:0;
+    background:#262626; color:#fff; font-size:11.5px; padding:5px 9px; border-radius:5px;
+    font-family:-apple-system,"PingFang SC",sans-serif; white-space:nowrap;
+    transform:translate(-50%, -100%); transition:opacity .12s ease;
+  }
+  .hm-tip.on{opacity:1;}
+  @media (max-width:760px){
+    .hm-stats{grid-template-columns:repeat(2,1fr); gap:14px 10px;}
+    .activity-card{padding:16px 14px 14px;}
+  }
   nav.tabs{
     width:100%; max-width:680px; margin:auto auto 0; padding:18px 24px 28px;
     display:flex; align-items:center; justify-content:space-between;
@@ -84,7 +137,34 @@
     <span class="sep">·</span>
     <a href="https://x.com/MrChenfox" target="_blank" rel="noopener">X</a>
   </div>
+
+  <section class="activity-wrap" aria-label="CNB 活跃热力图">
+    <div class="activity-head">
+      <h2>活跃</h2>
+      <a href="https://cnb.cool/u/cnb.dgyOUWMigHA" target="_blank" rel="noopener">CNB · 近一年 ↗</a>
+    </div>
+    <div class="activity-card">
+      <div class="hm-stats" id="hmStats"></div>
+      <div class="hm-body">
+        <div class="hm-weekdays">
+          <span>周日</span><span></span><span>周二</span><span></span><span>周四</span><span></span><span>周六</span>
+        </div>
+        <div class="hm-scroll">
+          <div class="hm-inner" id="hmInner">
+            <div class="hm-months" id="hmMonths"></div>
+            <div class="hm-grid" id="hmGrid"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hm-legend">
+        <span>不活跃</span>
+        <i style="background:var(--lv0)"></i><i style="background:var(--lv1)"></i><i style="background:var(--lv2)"></i><i style="background:var(--lv3)"></i><i style="background:var(--lv4)"></i>
+        <span>活跃</span>
+      </div>
+    </div>
+  </section>
 </main>
+<div class="hm-tip" id="hmTip"></div>
 
 <nav class="tabs">
   <div class="tabgroup">
@@ -127,6 +207,87 @@
     if(cur === 'dark'){ document.body.setAttribute('data-theme','dark'); } else { document.body.removeAttribute('data-theme'); }
     localStorage.setItem('theme', cur);
   });
+
+  (function(){
+    var DAYS_MS = 86400000;
+    function parseUTC(iso){
+      var p = iso.split('-');
+      return Date.UTC(+p[0], +p[1]-1, +p[2]);
+    }
+    function fmtUTC(ms){
+      return new Date(ms).toISOString().slice(0,10);
+    }
+
+    fetch('data/cnb-activity.json').then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function(data){
+      var statsEl = document.getElementById('hmStats');
+      var labels = ['累计活跃度', '提交', 'Issue', '合并请求', '代码审查'];
+      if(data.stats){
+        statsEl.innerHTML = labels.map(function(l){
+          return '<div class="hm-stat"><div class="label">'+l+'</div><div class="val">'+(data.stats[l] || '0')+'</div></div>';
+        }).join('');
+      } else {
+        statsEl.style.display = 'none';
+      }
+
+      var keys = Object.keys(data.days || {}).sort();
+      if(!keys.length) return;
+      var lastKey = keys[keys.length - 1];
+      var year = +lastKey.slice(0, 4);
+      var jan1 = Date.UTC(year, 0, 1);
+      var sun0 = jan1 - new Date(jan1).getUTCDay() * DAYS_MS;
+      var maxCol = 0;
+      var cellsHtml = [];
+      keys.filter(function(iso){ return +iso.slice(0, 4) === year; }).forEach(function(iso){
+        var t = parseUTC(iso);
+        var diff = Math.round((t - sun0) / DAYS_MS);
+        var col = Math.floor(diff / 7);
+        var row = (diff % 7);
+        if(col > maxCol) maxCol = col;
+        var d = data.days[iso];
+        cellsHtml.push('<div class="hm-cell lv-'+d.level+'" data-date="'+iso+'" data-score="'+d.score+'" style="grid-column:'+(col+1)+';grid-row:'+(row+1)+'"></div>');
+      });
+      var numCols = maxCol + 1;
+      var inner = document.getElementById('hmInner');
+      inner.style.setProperty('--cols', numCols);
+
+      var changes = [], lastM = -1;
+      for(var c=0; c<numCols; c++){
+        var m = new Date(sun0 + (c*7 + 3)*DAYS_MS).getUTCMonth() + 1;
+        if(m !== lastM){ changes.push({m:m, col:c}); lastM = m; }
+      }
+      if(changes.length > 1 && changes[1].col - changes[0].col < 4){
+        changes.shift();
+      }
+      var monthsHtml = '', prevCol = -10;
+      changes.forEach(function(ch){
+        if(ch.col - prevCol >= 3){
+          monthsHtml += '<span style="grid-column:'+(ch.col+1)+'">'+ch.m+'月</span>';
+          prevCol = ch.col;
+        }
+      });
+      document.getElementById('hmMonths').innerHTML = monthsHtml;
+      document.getElementById('hmGrid').innerHTML = cellsHtml.join('');
+
+      var tip = document.getElementById('hmTip');
+      document.getElementById('hmGrid').addEventListener('mousemove', function(e){
+        var cell = e.target.closest('.hm-cell');
+        if(!cell){ tip.classList.remove('on'); return; }
+        var score = +cell.dataset.score;
+        tip.textContent = cell.dataset.date + (score > 0 ? ' · 活跃度 ' + score : ' · 不活跃');
+        tip.style.left = e.clientX + 'px';
+        tip.style.top = (e.clientY - 12) + 'px';
+        tip.classList.add('on');
+      });
+      document.getElementById('hmGrid').addEventListener('mouseleave', function(){
+        tip.classList.remove('on');
+      });
+    }).catch(function(){
+      document.querySelector('.activity-card').innerHTML = '<div style="font-size:13px;color:var(--muted)">热力图数据暂未生成 · <a href="https://cnb.cool/u/cnb.dgyOUWMigHA" target="_blank" rel="noopener">前往 CNB 主页查看</a></div>';
+    });
+  })();
 </script>
 </body>
 </html>
