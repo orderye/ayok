@@ -127,6 +127,14 @@ def main():
         "days": dict(sorted(days.items())),
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if OUT_PATH.exists():
+        try:
+            old = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+            if old.get("days") == payload["days"] and old.get("stats") == payload["stats"]:
+                print(f"No activity data changes ({len(days)} days).")
+                return
+        except (ValueError, OSError):
+            pass
     OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {OUT_PATH} ({len(days)} days, stats={stats})")
 
