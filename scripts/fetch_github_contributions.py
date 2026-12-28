@@ -1,6 +1,6 @@
 import json
 import re
-import urllib.request
+import subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -9,12 +9,12 @@ OUT_PATH = Path(__file__).resolve().parent.parent / "data" / "github-activity.js
 
 
 def fetch_fragment():
-    req = urllib.request.Request(
-        CONTRIB_URL,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; ayok-activity-sync/1.0)"},
+    res = subprocess.run(
+        ["/usr/bin/curl", "-fsSL", "--max-time", "30",
+         "-A", "Mozilla/5.0 (compatible; ayok-activity-sync/1.0)", CONTRIB_URL],
+        capture_output=True, text=True, check=True,
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return resp.read().decode("utf-8", "ignore")
+    return res.stdout
 
 
 def parse(html):
