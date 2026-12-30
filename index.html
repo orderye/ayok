@@ -497,11 +497,6 @@
       ctx.clearRect(0, 0, size, size);
 
       ctx.beginPath();
-      path({ type: 'Sphere' });
-      ctx.fillStyle = bg;
-      ctx.fill();
-
-      ctx.beginPath();
       path(graticule);
       ctx.strokeStyle = fg;
       ctx.globalAlpha = 0.09;
