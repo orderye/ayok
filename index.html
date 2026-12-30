@@ -154,7 +154,7 @@
   .theme-toggle:hover{color:var(--text);}
 
   .flow-lines{
-    width:min(960px, 86vw); height:72px; margin:2px auto 0; flex:0 0 auto;
+    width:100%; height:72px; margin:2px auto 0; flex:0 0 auto;
   }
   .flow-lines canvas{width:100%; height:100%; display:block;}
 </style>
@@ -596,11 +596,11 @@
       var dark = document.body.getAttribute('data-theme') === 'dark';
       ctx.clearRect(0, 0, w, h);
       var grad = ctx.createLinearGradient(0, 0, w, 0);
-      var rgb = dark ? '110, 200, 235' : '72, 162, 198';
+      var rgb = dark ? '165, 165, 160' : '120, 117, 110';
       grad.addColorStop(0, 'rgba(' + rgb + ', 0)');
-      grad.addColorStop(0.14, 'rgba(' + rgb + ', 0.34)');
-      grad.addColorStop(0.5, 'rgba(' + rgb + ', 0.48)');
-      grad.addColorStop(0.86, 'rgba(' + rgb + ', 0.34)');
+      grad.addColorStop(0.12, 'rgba(' + rgb + ', 0.28)');
+      grad.addColorStop(0.5, 'rgba(' + rgb + ', 0.42)');
+      grad.addColorStop(0.88, 'rgba(' + rgb + ', 0.28)');
       grad.addColorStop(1, 'rgba(' + rgb + ', 0)');
       ctx.strokeStyle = grad;
       ctx.lineWidth = 1;
