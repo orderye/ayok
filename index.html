@@ -152,6 +152,11 @@
     flex:0 0 auto; line-height:1.2;
   }
   .theme-toggle:hover{color:var(--text);}
+
+  .flow-lines{
+    width:min(960px, 86vw); height:72px; margin:2px auto 0; flex:0 0 auto;
+  }
+  .flow-lines canvas{width:100%; height:100%; display:block;}
 </style>
 </head>
 <body>
@@ -236,6 +241,8 @@
   </div>
   <button class="theme-toggle" id="themeToggle" aria-label="toggle theme">◑</button>
 </nav>
+
+<div class="flow-lines" aria-hidden="true"><canvas id="flowCanvas"></canvas></div>
 
 <script>
   function tick(){
@@ -570,6 +577,76 @@
         if(inView && !raf){ last = null; raf = requestAnimationFrame(loop); }
       }).observe(wrap);
     }
+  })();
+</script>
+
+<script>
+  (function(){
+    var box = document.querySelector('.flow-lines');
+    var canvas = document.getElementById('flowCanvas');
+    var ctx = canvas.getContext('2d');
+    if(!ctx) return;
+
+    var w = 0, h = 0, N = 14;
+    var offsets = [];
+    for(var i = 0; i < N; i++) offsets.push(-1 + 2 * i / (N - 1));
+
+    function draw(time){
+      if(!w || !h) return;
+      var dark = document.body.getAttribute('data-theme') === 'dark';
+      ctx.clearRect(0, 0, w, h);
+      var grad = ctx.createLinearGradient(0, 0, w, 0);
+      var rgb = dark ? '110, 200, 235' : '72, 162, 198';
+      grad.addColorStop(0, 'rgba(' + rgb + ', 0)');
+      grad.addColorStop(0.14, 'rgba(' + rgb + ', 0.34)');
+      grad.addColorStop(0.5, 'rgba(' + rgb + ', 0.48)');
+      grad.addColorStop(0.86, 'rgba(' + rgb + ', 0.34)');
+      grad.addColorStop(1, 'rgba(' + rgb + ', 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1;
+
+      var tPhase = time * 0.00045;
+      for(var k = 0; k < N; k++){
+        var u = offsets[k];
+        ctx.beginPath();
+        for(var s = 0; s <= 120; s++){
+          var t = s / 120;
+          var x = t * w;
+          var envelope = Math.cos(Math.PI * t + u * 0.52);
+          var wave = Math.sin(t * Math.PI * 2.2 + u * 1.25 - tPhase) * 0.11
+                   + Math.sin(t * Math.PI * 4 - tPhase * 0.7 + u * 2.1) * 0.035;
+          var y = h / 2 + h * 0.34 * u * envelope + h * 0.34 * wave;
+          if(s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function resize(){
+      w = box.clientWidth;
+      h = box.clientHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(performance.now());
+    }
+    new ResizeObserver(resize).observe(box);
+    new MutationObserver(function(){ draw(performance.now()); })
+      .observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){ resize(); return; }
+    var inView = false, raf = 0;
+    function loop(now){
+      if(!inView){ raf = 0; return; }
+      draw(now);
+      raf = requestAnimationFrame(loop);
+    }
+    new IntersectionObserver(function(entries){
+      inView = entries.some(function(e){ return e.isIntersecting; });
+      if(inView && !raf) raf = requestAnimationFrame(loop);
+    }).observe(box);
   })();
 </script>
 </body>
