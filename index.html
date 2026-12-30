@@ -49,6 +49,29 @@
   .links a:hover{border-color:var(--text);}
   .links .sep{margin:0 10px; color:var(--rule);}
 
+  .hero{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center; gap:24px; margin-bottom:36px;
+  }
+  .hero .links{margin-bottom:0;}
+  .globe-wrap{
+    position:relative; width:100%; max-width:312px; aspect-ratio:1/1; justify-self:end;
+  }
+  .globe-wrap canvas{
+    width:100%; height:100%; display:block; cursor:grab; touch-action:pan-y;
+  }
+  .globe-wrap canvas.dragging{cursor:grabbing;}
+  .globe-tip{
+    position:absolute; left:0; top:0; z-index:10; pointer-events:none; opacity:0;
+    background:var(--text); color:var(--bg); font-size:11.5px; padding:4px 8px; border-radius:4px;
+    white-space:nowrap; transform:translate(-50%, -100%); transition:opacity .12s ease;
+  }
+  .globe-tip.on{opacity:1;}
+  @media (max-width:600px){
+    .hero{grid-template-columns:1fr; gap:12px;}
+    .globe-wrap{max-width:250px; justify-self:center;}
+  }
+
   .pinned-wrap{margin-bottom:36px;}
   .pin-grid{display:grid; grid-template-columns:1fr 1fr; column-gap:28px; row-gap:20px;}
   .pin-item{display:block; text-decoration:none; color:var(--text);}
@@ -136,18 +159,26 @@
 <div class="banner"><img src="assets/banner.jpg" alt="banner"></div>
 
 <main>
-  <h1>Roy</h1>
-  <div class="meta">📍 China · <span id="clock">--:--</span> (UTC+8)</div>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Roy</h1>
+      <div class="meta">📍 China · <span id="clock">--:--</span> (UTC+8)</div>
 
-  <p class="intro">Be not righteous over much;<br>neither make thyself over wise:<br>why shouldest thou destroy thyself?</p>
+      <p class="intro">Be not righteous over much;<br>neither make thyself over wise:<br>why shouldest thou destroy thyself?</p>
 
-  <div class="links">
-    <a href="https://github.com/orderye" target="_blank" rel="noopener">Github</a>
-    <span class="sep">·</span>
-    <a href="https://cnb.cool/u/cnb.dgyOUWMigHA" target="_blank" rel="noopener">CNB</a>
-    <span class="sep">·</span>
-    <a href="https://x.com/MrChenfox" target="_blank" rel="noopener">X</a>
-  </div>
+      <div class="links">
+        <a href="https://github.com/orderye" target="_blank" rel="noopener">Github</a>
+        <span class="sep">·</span>
+        <a href="https://cnb.cool/u/cnb.dgyOUWMigHA" target="_blank" rel="noopener">CNB</a>
+        <span class="sep">·</span>
+        <a href="https://x.com/MrChenfox" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+    <div class="globe-wrap" id="globeWrap">
+      <canvas id="heroGlobe" role="img" aria-label="可拖拽旋转的地球：红点为中国，蓝点为访客 IP 所在国家"></canvas>
+      <div class="globe-tip" id="globeTip"></div>
+    </div>
+  </section>
 
   <section class="pinned-wrap" id="pinnedWrap" aria-label="GitHub 精选项目">
     <div class="activity-head">
@@ -343,6 +374,202 @@
     }).catch(function(){
       document.getElementById('hmStats').textContent = '热力图数据暂未生成 · 前往 GitHub 主页查看';
     });
+  })();
+</script>
+
+<script type="module">
+  import { geoOrthographic, geoPath, geoGraticule10, geoDistance } from './assets/vendor/d3-geo.js';
+  import { feature } from './assets/vendor/topojson-client.js';
+
+  (function(){
+    const wrap = document.getElementById('globeWrap');
+    const canvas = document.getElementById('heroGlobe');
+    const tip = document.getElementById('globeTip');
+    const ctx = canvas.getContext('2d');
+    if(!ctx) return;
+
+    const HOME = { label: 'China · Roy', coords: [104.2, 35.8], color: '#d1403f' };
+    let visitor = null;
+    let size = 0;
+    const projection = geoOrthographic().rotate([-108, -22]);
+    const path = geoPath(projection, ctx);
+    const graticule = geoGraticule10();
+    let countries = [];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function draw(){
+      if(!size) return;
+      const cs = getComputedStyle(document.body);
+      const fg = cs.getPropertyValue('--text').trim() || '#2a2a28';
+      const bg = cs.getPropertyValue('--bg').trim() || '#f4f1ea';
+      ctx.clearRect(0, 0, size, size);
+
+      ctx.beginPath();
+      path({ type: 'Sphere' });
+      ctx.fillStyle = bg;
+      ctx.fill();
+
+      ctx.beginPath();
+      path(graticule);
+      ctx.strokeStyle = fg;
+      ctx.globalAlpha = 0.09;
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = fg;
+      ctx.strokeStyle = bg;
+      ctx.lineWidth = 0.6;
+      for(const f of countries){
+        ctx.beginPath();
+        path(f);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      path({ type: 'Sphere' });
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const rot = projection.rotate();
+      const center = [-rot[0], -rot[1]];
+      visibleMarkers = [];
+      for(const m of (visitor ? [HOME, visitor] : [HOME])){
+        if(geoDistance(m.coords, center) > Math.PI / 2) continue;
+        const p = projection(m.coords);
+        if(!p) continue;
+        visibleMarkers.push({ x: p[0], y: p[1], label: m.label });
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 9, 0, Math.PI * 2);
+        ctx.fillStyle = bg;
+        ctx.globalAlpha = 0.88;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 7.5, 0, Math.PI * 2);
+        ctx.strokeStyle = m.color;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = m.color;
+        ctx.fill();
+      }
+    }
+    let visibleMarkers = [];
+
+    function resize(){
+      size = wrap.clientWidth;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      projection.translate([size / 2, size / 2]).scale(size / 2 - 3);
+      draw();
+    }
+
+    let dragging = false, lastPos = null, resumeAt = 0;
+    canvas.addEventListener('pointerdown', function(e){
+      dragging = true;
+      lastPos = [e.clientX, e.clientY];
+      canvas.classList.add('dragging');
+      canvas.setPointerCapture(e.pointerId);
+      tip.classList.remove('on');
+    });
+    canvas.addEventListener('pointermove', function(e){
+      if(dragging && lastPos){
+        const [rx, ry] = projection.rotate();
+        const k = 150 / size;
+        projection.rotate([
+          rx + (e.clientX - lastPos[0]) * k,
+          Math.max(-75, Math.min(75, ry - (e.clientY - lastPos[1]) * k))
+        ]);
+        lastPos = [e.clientX, e.clientY];
+        draw();
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      const hit = visibleMarkers.find(function(m){ return (m.x - x) ** 2 + (m.y - y) ** 2 <= 144; });
+      if(hit){
+        tip.textContent = hit.label;
+        tip.style.left = hit.x + 'px';
+        tip.style.top = (hit.y - 12) + 'px';
+        tip.classList.add('on');
+      } else {
+        tip.classList.remove('on');
+      }
+    });
+    function endDrag(e){
+      if(dragging){
+        dragging = false;
+        resumeAt = performance.now() + 5000;
+        lastPos = null;
+        canvas.classList.remove('dragging');
+        if(canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+      }
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointerleave', function(){ tip.classList.remove('on'); });
+
+    new MutationObserver(draw).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+    new ResizeObserver(resize).observe(wrap);
+
+    fetch('assets/vendor/countries-110m.json')
+      .then(function(r){ return r.json(); })
+      .then(function(topo){
+        countries = feature(topo, topo.objects.countries).features;
+        resize();
+      })
+      .catch(resize);
+
+    function fetchJson(url, timeout){
+      const ctrl = new AbortController();
+      const t = setTimeout(function(){ ctrl.abort(); }, timeout);
+      return fetch(url, { signal: ctrl.signal }).then(function(r){
+        clearTimeout(t);
+        if(!r.ok) throw new Error(r.status);
+        return r.json();
+      }).catch(function(err){ clearTimeout(t); throw err; });
+    }
+    fetchJson('https://ipwho.is/', 5000)
+      .then(function(d){
+        if(d.success === false || !d.latitude || !d.longitude) throw new Error('geo');
+        return { label: '访客 · ' + (d.country || d.country_code), coords: [d.longitude, d.latitude], color: '#3b82f6' };
+      })
+      .catch(function(){
+        return fetchJson('https://get.geojs.io/v1/ip/geo.json', 5000).then(function(d){
+          if(!d.latitude || !d.longitude) throw new Error('geo');
+          return { label: '访客 · ' + (d.country || d.country_code), coords: [Number(d.longitude), Number(d.latitude)], color: '#3b82f6' };
+        });
+      })
+      .then(function(v){ visitor = v; draw(); })
+      .catch(function(){});
+
+    if(!reducedMotion){
+      let inView = false, raf = 0, last = null, ramp = 0;
+      const loop = function(now){
+        if(!inView){ raf = 0; return; }
+        if(last !== null && !dragging && now >= resumeAt){
+          const dt = Math.min(now - last, 50);
+          ramp = Math.min(1, ramp + dt / 1500);
+          const [rx, ry] = projection.rotate();
+          projection.rotate([rx + dt * 0.008 * ramp, ry]);
+          draw();
+        } else if(dragging || now < resumeAt){
+          ramp = 0;
+        }
+        last = now;
+        raf = requestAnimationFrame(loop);
+      };
+      new IntersectionObserver(function(entries){
+        inView = entries.some(function(e){ return e.isIntersecting; });
+        if(inView && !raf){ last = null; raf = requestAnimationFrame(loop); }
+      }).observe(wrap);
+    }
   })();
 </script>
 </body>
