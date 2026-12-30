@@ -161,8 +161,10 @@
   .icon-btn svg{display:block;}
 
   body::before{
-    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background:url("assets/bg-knight.webp") center 46% / min(160vw, 135vh) auto no-repeat;
+    content:""; position:fixed; z-index:0; pointer-events:none;
+    left:62%; top:64%; transform:translate(-50%, -50%);
+    width:min(64vw, 90vh); aspect-ratio:887 / 659;
+    background:url("assets/bg-knight.webp") center / contain no-repeat;
     opacity:0.085;
   }
   body[data-theme="dark"]::before{
@@ -170,8 +172,7 @@
   }
   @media (max-width:640px){
     body::before{
-      background-position:center center;
-      background-size:auto 100%;
+      left:52%; top:64%; width:min(118vw, 95vh);
     }
   }
   main, nav.tabs{position:relative; z-index:1;}
