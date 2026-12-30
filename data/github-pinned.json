@@ -23,7 +23,7 @@
       "description": "多智能体长期记忆基础设施 · 38 个 MCP 工具 · OAuth 2.1 账户沙箱 · Chat/Working/Coding 三层认知记忆（Rust + PostgreSQL/pgvector）",
       "url": "https://github.com/orderye/memory-hub",
       "homepage": "",
-      "stars": 0,
+      "stars": 1,
       "language": "Rust",
       "language_color": "#dea584"
     },
