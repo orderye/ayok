@@ -84,6 +84,9 @@
   }
 
   .activity-wrap{margin-bottom:32px;}
+  .hm-panel{
+    background:var(--bg); border-radius:8px; margin:0 -10px; padding:8px 10px;
+  }
   .activity-head{
     display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;
   }
@@ -216,21 +219,23 @@
       <a href="https://github.com/orderye" target="_blank" rel="noopener">orderye ↗</a>
     </div>
     <p class="hm-summary" id="hmStats"></p>
-    <div class="hm-body">
-      <div class="hm-weekdays" id="hmWeekdays">
-        <span>Sun</span><span></span><span>Tue</span><span></span><span>Thu</span><span></span><span>Sat</span>
-      </div>
-      <div class="hm-scroll">
-        <div class="hm-inner" id="hmInner">
-          <div class="hm-months" id="hmMonths"></div>
-          <div class="hm-grid" id="hmGrid"></div>
+    <div class="hm-panel">
+      <div class="hm-body">
+        <div class="hm-weekdays" id="hmWeekdays">
+          <span>Sun</span><span></span><span>Tue</span><span></span><span>Thu</span><span></span><span>Sat</span>
+        </div>
+        <div class="hm-scroll">
+          <div class="hm-inner" id="hmInner">
+            <div class="hm-months" id="hmMonths"></div>
+            <div class="hm-grid" id="hmGrid"></div>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="hm-legend">
-      <span id="legendLess">Inactive</span>
-      <i style="background:var(--lv0)"></i><i style="background:var(--lv1)"></i><i style="background:var(--lv2)"></i><i style="background:var(--lv3)"></i><i style="background:var(--lv4)"></i>
-      <span id="legendMore">Active</span>
+      <div class="hm-legend">
+        <span id="legendLess">Inactive</span>
+        <i style="background:var(--lv0)"></i><i style="background:var(--lv1)"></i><i style="background:var(--lv2)"></i><i style="background:var(--lv3)"></i><i style="background:var(--lv4)"></i>
+        <span id="legendMore">Active</span>
+      </div>
     </div>
   </section>
 </main>
